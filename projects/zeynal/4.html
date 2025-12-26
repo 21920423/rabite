@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Smart Saatlar</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}
+
+/* LOGO */
+.logo {
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    z-index: 1000;
+}
+.logo img {
+    height: 45px;
+}
+
+/* SƏBƏT */
+.cart-link {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    background: #ff9800;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #fff;
+}
+.cart-link:hover {
+    background: #e68900;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 80px;
+}
+
+/* ƏLAQƏ */
+.contact {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 16px;
+}
+.contact a {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+/* MƏHSULLAR */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.watch-card {
+    background: rgba(0,0,0,0.6);
+    margin: 15px;
+    padding: 15px;
+    width: 220px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+.watch-card:hover {
+    transform: scale(1.05);
+}
+
+.watch-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.watch-card h3,
+.watch-card p {
+    margin: 10px 0;
+}
+
+/* BUTTON */
+button {
+    background: #ff9800;
+    border: none;
+    padding: 8px;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+button:hover {
+    background: #e68900;
+}
+
+a {
+    color: #fff;
+    text-decoration: none;
+}
+</style>
+
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({name: name, price: price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " səbətə əlavə olundu");
+}
+</script>
+
+</head>
+<body>
+
+<!-- LOGO -->
+<div class="logo">
+    <a href="index.html">
+        <img src="logo.webp" alt="Logo">
+    </a>
+</div>
+
+<!-- SƏBƏT -->
+<a href="cart.html" class="cart-link">🛒 Səbət</a>
+
+<h1>Watch Gallery</h1>
+
+<!-- ƏLAQƏ -->
+<div class="contact">
+    📞 Əlaqə: <a href="tel:+994506320725">+994 50 632 07 25</a> |
+    💬 <a href="https://wa.me/994506320725" target="_blank">WhatsApp</a>
+</div>
+
+<!-- MƏHSULLAR -->
+<div class="container">
+
+<div class="watch-card">
+    <a href="watch1.html">
+        <img src="apples9-1.jpg">
+        <h3>Apple Watch S9</h3>
+        <p>₼1500</p>
+    </a>
+    <button onclick="addToCart('Apple Watch S9',1500)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch2.html">
+        <img src="galaxy w6.jpg">
+        <h3>Samsung Galaxy W6</h3>
+        <p>₼1200</p>
+    </a>
+    <button onclick="addToCart('Samsung Galaxy W6',1200)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch3.html">
+        <img src="watch gt3.jpg">
+        <h3>Huawei Watch GT3</h3>
+        <p>₼900</p>
+    </a>
+    <button onclick="addToCart('Huawei Watch GT3',900)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch4.html">
+        <img src="gemini venu 2.jpg">
+        <h3>Garmin Venu 2</h3>
+        <p>₼1100</p>
+    </a>
+    <button onclick="addToCart('Garmin Venu 2',1100)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch5.html">
+        <img src="fossil gen6.jpg">
+        <h3>Fossil Gen 6</h3>
+        <p>₼800</p>
+    </a>
+    <button onclick="addToCart('Fossil Gen 6',800)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch6.html">
+        <img src="mi watch2.jpg">
+        <h3>Mi Watch 2</h3>
+        <p>₼500</p>
+    </a>
+    <button onclick="addToCart('Mi Watch 2',500)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch7.html">
+        <img src="versa4.jpg">
+        <h3>Fitbit Versa 4</h3>
+        <p>₼650</p>
+    </a>
+    <button onclick="addToCart('Fitbit Versa 4',650)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch8.html">
+        <img src="ticw5.jpg">
+        <h3>TicWatch Pro 5</h3>
+        <p>₼700</p>
+    </a>
+    <button onclick="addToCart('TicWatch Pro 5',700)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch9.html">
+        <img src="oppo3.jpg">
+        <h3>Oppo Watch 3</h3>
+        <p>₼600</p>
+    </a>
+    <button onclick="addToCart('Oppo Watch 3',600)">Səbətə əlavə et</button>
+</div>
+
+<div class="watch-card">
+    <a href="watch10.html">
+        <img src="realme3.jpg">
+        <h3>Realme Watch 3</h3>
+        <p>₼400</p>
+    </a>
+    <button onclick="addToCart('Realme Watch 3',400)">Səbətə əlavə et</button>
+</div>
+
+</div>
+
+</body>
+</html>

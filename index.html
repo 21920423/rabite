@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sinif Saytı</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: url('background/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    header {
+      background: rgba(0, 51, 102, 0.9);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .menu {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 40px 0;
+    }
+    .menu button {
+      padding: 16px 36px;
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0a4fa3, #0d6efd);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+    }
+    .menu button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+      background: linear-gradient(135deg, #083d7a, #084298);
+    }
+    .menu button:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .popup-content {
+      background: #fff;
+      padding: 20px;
+      max-width: 900px;
+      width: 95%;
+      max-height: 90%;
+      overflow-y: auto;
+      border-radius: 10px;
+    }
+    .close {
+      float: right;
+      cursor: pointer;
+      font-size: 18px;
+      color: red;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      text-align: center;
+      cursor: pointer;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #003366;
+    }
+    .info {
+      display: none;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #003366;
+    }
+    .card.active .info { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Kompüter şəbəkələri və şəbəkə inzibatçılığı.</h1>
+</header>
+
+<div class="menu" style="flex-direction:column; align-items:center; gap:16px;">
+  <!-- Üst sıra: yan-yana əsas bölmələr -->
+  <div style="display:flex; gap:25px; flex-wrap:wrap; justify-content:center;">
+    <button onclick="openPopup('directors')">Məktəb Rəhbərliyi</button>
+    <button onclick="openPopup('teachers')">Müəllimlər</button>
+    <button onclick="openPopup('students')">Tələbələr</button>
+  </div>
+
+  <!-- Alt-alta əlavə funksiyalar -->
+  <button onclick="window.location.href='online.html'" style="min-width:320px;">Onlayn Qiymətləndirmə Cədvəli</button>
+  <button onclick="window.location.href='chat.html'" style="min-width:320px;">Sinifin Tətbiqi</button>
+</div>
+
+<!-- MUELLIMLER -->
+<div class="popup" id="teachers">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup('teachers')">X</span>
+    <h2>Müəllimlər</h2>
+    <div class="grid">
+
+      <!-- Qrup Rəhbəri (1-ci) -->
+      <div class="card" onclick="toggleInfo(this)">
+        <img src="teachers/5m.jpg">
+        <strong>Könül Talıbova</strong>
+        <div class="info">
+          Qrup Rəhbəri<br>
+          (Tyutor)
+        </div>
+      </div>
+
+      <!-- Müəllimlər -->
+      <div class="card" onclick="toggleInfo(this)">
+        <img src="teachers/1m.jpg">
+        <strong>Turanə Novruzova</strong>
+        <div class="info">
+          Keçdiyi fənlər:<br>
+          1. Qabaqcıl şəbəkə texnologiyalarının idarə olunması<br>
+          2. Şəbəkə cihazlarının proqramlaşdırılması<br>
+          3. Frontend proqramlaşdırma<br>
+          4. Python proqramlaşdırma<br>
+          5. Proqramlaşdırma üçün riyaziyyat
+        </div>
+      </div>
+
+      <div class="card" onclick="toggleInfo(this)">
+        <img src="teachers/2m.jpg">
+        <strong>Şövqiyyə Əliyeva</strong>
+        <div class="info">
+          Keçdiyi fənn:<br>
+          İnformasiya texnologiyaları
+        </div>
+      </div>
+
+      <div class="card" onclick="toggleInfo(this)">
+        <img src="teachers/3m.jpg">
+        <strong>Arzu Yusifova</strong>
+        <div class="info">
+          Keçdiyi fənn:<br>
+          Xarici dildə işgüzar və akademik kommunikasiya
+        </div>
+      </div>
+
+      <div class="card" onclick="toggleInfo(this)">
+        <img src="teachers/4m.jpg">
+        <strong>Könül Əliyeva</strong>
+        <div class="info">
+          Keçdiyi fənn:<br>
+          Etika və estetika
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SAGIRDLER -->
+<div class="popup" id="students">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup('students')">X</span>
+    <h2>Şagirdlər</h2>
+    <div class="grid">
+
+      <!-- Şagird 1 (Fərqli) -->
+      <div class="card" onclick="toggleInfo(this)">
+        <img src="students/1.jpg">
+        <strong>Ruhid Binyətov</strong>
+        <div class="info">
+          Doğum tarixi: 12.02.2006<br>
+          <em>Saytın Qurucusu və Layihələrin Təlimçisidir</em>
+        </div>
+      </div>
+
+      <div class="card" onclick="toggleInfo(this)"><img src="students/2.jpg"><strong>Aytac Əliyeva</strong><div class="info">Doğum tarixi: 11.06.2007<br><a href="projects/2.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/3.jpg"><strong>Dilşad Məhərrəmova</strong><div class="info">Doğum tarixi: 09.07.2007<br><a href="projects/3.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/4.jpg"><strong>Zeynal Salmanov</strong><div class="info">Doğum tarixi: 13.01.2008<br><a href="projects/zeynal/4.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/5.jpg"><strong>Fatime Hüseynova</strong><div class="info">Doğum tarixi: 20.01.2008<br><a href="projects/fatime/5.html">Layihələri</a></div></div>
+ <div class="card" onclick="toggleInfo(this)"><img src="students/6.jpg"><strong>Özcan Abbasov</strong><div class="info">Doğum tarixi: 23.09.2007<br><a href="projects/6.html">Layihə 1</a> <a href="projects/66.html">Layihə 2</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/7.jpg"><strong>Murad Mürsəlov</strong><div class="info">Doğum tarixi: 27.05.2007<br><a href="projects/murad/7.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/8.jpg"><strong>Əkbər Abasov</strong><div class="info">Doğum tarixi: 19.01.2008<br><a href="projects/ekber/8.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/9.jpg"><strong>Əli Bayramov</strong><div class="info">Doğum tarixi: 29.02.2008<br><a href="projects/eli/9.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/10.jpg"><strong>Rəvan Mirzəzadə</strong><div class="info">Doğum tarixi: 01.07.2008<br><a href="projects/test1/10.html">Layihə 1</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/11.jpg"><strong>Ziba Alayarova</strong><div class="info">Doğum tarixi: 27.04.2008<br><a href="projects/ziba/11.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/12.jpg"><strong>Nermin Muxtarova</strong><div class="info">Doğum tarixi: Məlum deyil<br><a href="projects/nermin/12.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/13.jpg"><strong>Sahib Pənəhov</strong><div class="info">Doğum tarixi: 10.01.2008<br><a href="projects/13.html">Layihə 1</a> <a href="projects/133.html">Layihə 2</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/14.jpg"><strong>Lamiyə İsmayılova</strong><div class="info">Doğum tarixi: 15.05.2007<br><a href="projects/14.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/15.jpg"><strong>Yusif Hesenov</strong><div class="info">Doğum tarixi: 16.12.2006<br><a href="projects/yusif/0.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/16.jpg"><strong>Revane Quliyeva</strong><div class="info">Doğum tarixi: 15.05.2008<br><a href="projects/images16/16.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/17.jpg"><strong>Məhəmməd Əhmədov</strong><div class="info">Doğum tarixi: 14.07.2007<br><a href="projects/17.html">Layihələri</a></div></div>
+      <div class="card" onclick="toggleInfo(this)"><img src="students/18.jpg"><strong>Həsən Bilalzadə</strong><div class="info">Doğum tarixi: 11.11.2007<br><a href="projects/hesen/999.html">Layihələri</a></div></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DIREKTOR -->
+<div class="popup" id="directors">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup('directors')">X</span>
+    <h2>Məktəb Rəhbərliyi</h2>
+    <div class="grid">
+      <div class="card" onclick="toggleInfo(this)">
+        <img src="directors/1o.jpg">
+        <strong>Məktəb Direktoru</strong>
+        <div class="info">Xalidə Hümbətova<br><br>Rabitə və informasiya texnologiyaları üzrə Bakı dovlət peşə mərkəzinin direktoru.</div>
+      </div>
+      <div class="card" onclick="toggleInfo(this)">
+        <img src="directors/2o.jpg">
+        <strong>Direktor müavini</strong>
+        <div class="info">Gülarə Əliyeva<br><br>Tədris işləri üzrə direktor müavini.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openPopup(id){ document.getElementById(id).style.display='flex'; }
+  function closePopup(id){ document.getElementById(id).style.display='none'; }
+  function toggleInfo(card){ card.classList.toggle('active'); }
+</script>
+
+</body>
+</html>

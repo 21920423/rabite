@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ətirli Güll Dünyası</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .flower-fall {
+            position: fixed;
+            top: -50px;
+            font-size: 30px;
+            animation: fall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-info {
+            text-align: right;
+            color: #1565C0;
+            font-size: 14px;
+        }
+
+        .contact-info div {
+            margin: 5px 0;
+        }
+
+        .contact-info strong {
+            color: #0D47A1;
+        }
+
+        .title {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title h1 {
+            font-size: 48px;
+            color: #1565C0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .flowers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .flower-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .flower-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+        }
+
+        .flower-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .flower-info {
+            padding: 20px;
+        }
+
+        .flower-name {
+            font-size: 24px;
+            color: #1565C0;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .flower-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .flower-price {
+            font-size: 22px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 40px;
+            color: #1565C0;
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="contact-info">
+            <div><strong>📍 Ünvan:</strong> Ulduz metro stansiyası yaxınlığında</div>
+            <div><strong>📞 Əlaqə:</strong> 077 312 19 26</div>
+        </div>
+    </div>
+
+    <div class="title">
+        <h1>🌸 Ətirli Güll Dünyası 🌸</h1>
+    </div>
+
+    <div class="container">
+        <div class="flowers-grid">
+            <div class="flower-card">
+                <div class="flower-image">
+                    <img src="1.jpg" alt="Qızıl Güll">
+                </div>
+                <div class="flower-info">
+                    <div class="flower-name">Qızıl Güll</div>
+                    <div class="flower-description">
+                        Sevgi və ehtiras rəmzi olan qızıl güllər öz gözəlliyi və ətri ilə seçilir. Hər bir xüsusi anınızı unudulmaz edəcək.
+                    </div>
+                    <div class="flower-price">15 ₼</div>
+                </div>
+            </div>
+
+            <div class="flower-card">
+                <div class="flower-image">
+                    <img src="2.jpg" alt="Ağ Güll">
+                </div>
+                <div class="flower-info">
+                    <div class="flower-name">Ağ Güll</div>
+                    <div class="flower-description">
+                        Saflıq və təmizliyin simvolu. Ağ güllər toy mərasimlərində və xüsusi günlərdə ən çox üstünlük verilən çiçəklərdəndir.
+                    </div>
+                    <div class="flower-price">12 ₼</div>
+                </div>
+            </div>
+
+            <div class="flower-card">
+                <div class="flower-image">
+                    <img src="3.jpg" alt="Ağ Papatya Gülü">
+                </div>
+                <div class="flower-info">
+                    <div class="flower-name">Ağ Papatya Gülü</div>
+                    <div class="flower-description">
+                        Sadəlik və xoşbəxtliyin rəmzi. Papatyalar öz təbii gözəlliyi ilə hər bir mühitə şənlik gətirir.
+                    </div>
+                    <div class="flower-price">8 ₼</div>
+                </div>
+            </div>
+
+            <div class="flower-card">
+                <div class="flower-image">
+                    <img src="4.jpg" alt="Yasəmən Gülü">
+                </div>
+                <div class="flower-info">
+                    <div class="flower-name">Yasəmən Gülü</div>
+                <div class="flower-description">
+                        Gözəl ətri ilə tanınan yasəmən gülləri romantik hədiyyələr üçün mükəmməl seçimdir. Axşam saatlarında ətri daha da güclənir.
+                    </div>
+                    <div class="flower-price">18 ₼</div>
+                </div>
+            </div>
+
+            <div class="flower-card">
+                <div class="flower-image">
+                    <img src="5.jpg" alt="Sarı Papatya Gülü">
+                </div>
+                <div class="flower-info">
+                    <div class="flower-name">Sarı Papatya Gülü</div>
+                    <div class="flower-description">
+                        Günəş kimi parlaq və enerjili. Sarı papatyalar sevinc və xoşbəxtlik hissi yaradır, hər evə işıq gətirir.
+                    </div>
+                    <div class="flower-price">9 ₼</div>
+                </div>
+            </div>
+
+            <div class="flower-card">
+                <div class="flower-image">
+                    <img src="6.jpg" alt="Nərgiz Gülü">
+                </div>
+                <div class="flower-info">
+                    <div class="flower-name">Nərgiz Gülü</div>
+                    <div class="flower-description">
+                        Yeni başlanğıcların və ümidlərin simvolu. Nərgiz gülləri bahar aylarının əvəzsiz bədiilidir.
+                    </div>
+                    <div class="flower-price">10 ₼</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🌸 Ətirli Güll Dünyası - Hər anınızı xüsusi edin 🌸</p>
+        <p>Bizimlə əlaqə: 077 312 19 26</p>
+    </div>
+
+    <script>
+        const flowers = ['🌸', '🌺', '🌼', '🌻', '🌷', '🌹', '💐', '🏵️'];
+        
+        function createFallingFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower-fall';
+            flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            flower.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 7000);
+        }
+
+        setInterval(createFallingFlower, 300);
+        
+        for(let i = 0; i < 10; i++) {
+            setTimeout(createFallingFlower, i * 300);
+        }
+    </script>
+</body>
+</html>

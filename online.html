@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tələbə Qiymətləndirmə Sistemi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8eaf0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+        }
+        
+        .home-screen {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .home-screen h1 {
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: #5a6c7d;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(90, 108, 125, 0.3);
+            background: #4a5c6d;
+        }
+        
+        .settings-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #5a6c7d;
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .settings-btn:hover {
+            transform: rotate(90deg);
+            background: #4a5c6d;
+        }
+        
+        .subjects-screen {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .subjects-screen h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .subject-btn {
+            padding: 20px;
+            background: #5a6c7d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            text-align: left;
+        }
+        
+        .subject-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(90, 108, 125, 0.3);
+            background: #4a5c6d;
+        }
+        
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            padding: 10px 30px;
+            margin-top: 20px;
+        }
+        
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        
+        .login-screen {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .login-screen h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #5a6c7d;
+        }
+        
+        .error {
+            color: #dc3545;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .table-screen {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow-x: auto;
+        }
+        
+        .table-screen h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background: #5a6c7d;
+            color: white;
+            font-weight: 600;
+        }
+        
+        td input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        td input:focus {
+            outline: none;
+            border-color: #5a6c7d;
+        }
+        
+        .readonly td input {
+            background: #f8f9fa;
+            cursor: not-allowed;
+        }
+        
+        .save-btn {
+            background: #28a745;
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .save-btn:hover {
+            background: #218838;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Ana Səhifə -->
+        <div id="homeScreen" class="home-screen">
+            <h1>Tələbə Qiymətləndirmə Sistemi</h1>
+            <button class="btn btn-primary" onclick="showSubjects()">Balları Gör</button>
+        </div>
+
+        <!-- Fənlər Səhifəsi -->
+        <div id="subjectsScreen" class="subjects-screen hidden">
+            <h2>Fənləri Seçin</h2>
+            <div class="subjects-grid" id="subjectsGrid"></div>
+            <button class="btn back-btn" onclick="showHome()">Geri</button>
+        </div>
+
+        <!-- Admin Giriş -->
+        <div id="loginScreen" class="login-screen hidden">
+            <h2>Müəllim Girişi</h2>
+            <div class="form-group">
+                <label>İstifadəçi adı:</label>
+                <input type="text" id="loginNick" placeholder="Nick daxil edin">
+            </div>
+            <div class="form-group">
+                <label>Şifrə:</label>
+                <input type="password" id="loginPassword" placeholder="Şifrə daxil edin">
+            </div>
+            <button class="btn btn-primary" onclick="login()" style="width: 100%;">Daxil ol</button>
+            <div id="loginError" class="error"></div>
+            <button class="btn back-btn" onclick="showHome()" style="width: 100%; margin-top: 10px;">Ləğv et</button>
+        </div>
+
+        <!-- Cədvəl Səhifəsi -->
+        <div id="tableScreen" class="table-screen hidden">
+            <h2 id="tableTitle"></h2>
+            <div style="overflow-x: auto;">
+                <table id="gradesTable"></table>
+            </div>
+            <div style="margin-top: 20px;">
+                <button id="saveBtn" class="btn save-btn hidden" onclick="saveGrades()">Yadda saxla</button>
+                <button class="btn back-btn" onclick="backFromTable()">Geri</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ayarlar Düyməsi -->
+    <button class="settings-btn" onclick="showLogin()">⚙️</button>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, onValue, set, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDYp4512mBSHkF_iJ7_wn_7FnoLeXflU10",
+            authDomain: "telebe-qiymet.firebaseapp.com",
+            databaseURL: "https://telebe-qiymet-default-rtdb.firebaseio.com",
+            projectId: "telebe-qiymet",
+            storageBucket: "telebe-qiymet.firebasestorage.app",
+            messagingSenderId: "308294601862",
+            appId: "1:308294601862:web:e63886f18ccfcf118cd507",
+            measurementId: "G-F2YWV873SQ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        const teachers = [
+            { nick: 'Turane', password: '20202024', subjects: [0, 1, 2, 3, 4] },
+            { nick: 'Konul', password: '20212024', subjects: [7] },
+            { nick: 'Sovqiyye', password: '20222024', subjects: [5] },
+            { nick: 'Arzu', password: '20232024', subjects: [6] }
+        ];
+
+        const subjects = [
+            'Qabaqcıl şəbəkə texnologiyalarının idarə olunması',
+            'Şəbəkə cihazlarının proqramlaşdırılması',
+            'Frontend proqramlaşdırma',
+            'Python proqramlaşdırma',
+            'Proqramlaşdırma üçün riyaziyyat',
+            'İnformasiya texnologiyaları',
+            'Xarici dildə işgüzar və akademik kommunikasiya',
+            'Etika və estetika'
+        ];
+
+        const students = [
+            'Aytac Əliyeva', 'Dilşad Məhərrəmova', 'Zeynal Salmanov',
+            'Fatime Hüseynova', 'Özcan Abbasov', 'Murad Mürsəlov',
+            'Əkbər Abasov', 'Əli Bayramov', 'Rəvan Mirzəzadə',
+            'Ziba Alayarova', 'Nermin Muxtarova', 'Sahib Pənəhov',
+            'Lamiyə İsmayılova', 'Yusif Hesenov', 'Revane Quliyeva',
+            'Məhəmməd Əhmədov', 'Həsən Bilalzadə'
+        ];
+
+        const columns = ['I kollokvium', 'II kollokvium', 'Praktiki iş', 'Dəvamiyyət balı', 'İmtahana giriş balı'];
+
+        let currentTeacher = null;
+        let currentSubject = null;
+        let isAdmin = false;
+
+        window.showHome = function() {
+            document.getElementById('homeScreen').classList.remove('hidden');
+            document.getElementById('subjectsScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('tableScreen').classList.add('hidden');
+            currentTeacher = null;
+            isAdmin = false;
+        };
+
+        window.showSubjects = function() {
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('subjectsScreen').classList.remove('hidden');
+            renderSubjects(false);
+        };
+
+        window.showLogin = function() {
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginError').textContent = '';
+            document.getElementById('loginNick').value = '';
+            document.getElementById('loginPassword').value = '';
+        };
+
+        function renderSubjects(adminMode) {
+            const grid = document.getElementById('subjectsGrid');
+            grid.innerHTML = '';
+            
+            let subjectsToShow = subjects;
+            if (adminMode && currentTeacher) {
+                subjectsToShow = currentTeacher.subjects.map(i => subjects[i]);
+            }
+            
+            subjectsToShow.forEach((subject, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'subject-btn';
+                btn.textContent = `${adminMode ? index + 1 : subjects.indexOf(subject) + 1}. ${subject}`;
+                btn.onclick = () => showTable(adminMode ? currentTeacher.subjects[index] : subjects.indexOf(subject));
+                grid.appendChild(btn);
+            });
+        }
+
+        window.login = function() {
+            const nick = document.getElementById('loginNick').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const error = document.getElementById('loginError');
+            
+            const teacher = teachers.find(t => t.nick === nick && t.password === password);
+            
+            if (teacher) {
+                currentTeacher = teacher;
+                isAdmin = true;
+                error.textContent = '';
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('subjectsScreen').classList.remove('hidden');
+                renderSubjects(true);
+            } else {
+                error.textContent = 'İstifadəçi adı və ya şifrə yanlışdır!';
+            }
+        };
+
+        window.showTable = function(subjectIndex) {
+            currentSubject = subjectIndex;
+            document.getElementById('subjectsScreen').classList.add('hidden');
+            document.getElementById('tableScreen').classList.remove('hidden');
+            document.getElementById('tableTitle').textContent = subjects[subjectIndex];
+            
+            if (isAdmin) {
+                document.getElementById('saveBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('saveBtn').classList.add('hidden');
+            }
+            
+            loadTable(subjectIndex);
+        };
+
+        function loadTable(subjectIndex) {
+            const tableRef = ref(database, `subjects/${subjectIndex}`);
+            
+            onValue(tableRef, (snapshot) => {
+                const data = snapshot.val() || {};
+                renderTable(data);
+            });
+        }
+
+        function renderTable(data) {
+            const table = document.getElementById('gradesTable');
+            table.innerHTML = '';
+            
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            headerRow.innerHTML = '<th>Tələbə adı</th>';
+            columns.forEach(col => {
+                headerRow.innerHTML += `<th>${col}</th>`;
+            });
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+            
+            const tbody = document.createElement('tbody');
+            tbody.className = isAdmin ? '' : 'readonly';
+            
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td><strong>${student}</strong></td>`;
+                
+                columns.forEach((col, colIndex) => {
+                    const value = data[index] && data[index][colIndex] !== undefined ? data[index][colIndex] : '';
+                    row.innerHTML += `<td><input type="number" 
+                        value="${value}" 
+                        data-student="${index}" 
+                        data-column="${colIndex}"
+                        ${isAdmin ? '' : 'readonly'}
+                        min="0" max="100"></td>`;
+                });
+                
+                tbody.appendChild(row);
+            });
+            
+            table.appendChild(tbody);
+        }
+
+        window.saveGrades = async function() {
+            if (!isAdmin) return;
+            
+            const table = document.getElementById('gradesTable');
+            const inputs = table.querySelectorAll('input[type="number"]');
+            const data = {};
+            
+            inputs.forEach(input => {
+                const studentIndex = parseInt(input.dataset.student);
+                const columnIndex = parseInt(input.dataset.column);
+                const value = input.value.trim();
+                
+                if (!data[studentIndex]) {
+                    data[studentIndex] = {};
+                }
+                
+                data[studentIndex][columnIndex] = value === '' ? '' : parseFloat(value);
+            });
+            
+            try {
+                await set(ref(database, `subjects/${currentSubject}`), data);
+                alert('Qiymətlər uğurla yadda saxlanıldı!');
+            } catch (error) {
+                alert('Xəta baş verdi: ' + error.message);
+            }
+        };
+
+        window.backFromTable = function() {
+            document.getElementById('tableScreen').classList.add('hidden');
+            document.getElementById('subjectsScreen').classList.remove('hidden');
+            currentSubject = null;
+        };
+    </script>
+</body>
+</html>

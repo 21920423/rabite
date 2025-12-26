@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA və Kosmos Kəşfləri</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            background: url('nasa-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        header {
+            background-color: rgba(0,0,0,0.7);
+            padding: 20px;
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: rgba(0,0,0,0.6);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 25px;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            gap: 30px;
+        }
+
+        .card {
+            width: 80%;
+            max-width: 800px;
+            background-color: rgba(0,0,0,0.6);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.4em;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .card a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+        }
+
+        footer {
+            background-color: rgba(0,0,0,0.7);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%,100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>NASA və Kosmos Kəşfləri</header>
+
+<nav>
+    <a href="mars.html">Mars Missiyaları</a>
+    <a href="apollo.html">Apollo Proqramı</a>
+    <a href="hubble.html">Hubble Teleskopu</a>
+    <a href="iss.html">Beynəlxalq Kosmik Stansiya</a>
+</nav>
+
+<section class="content">
+    <div class="card">
+        <a href="mars.html">🚀 Mars Missiyaları</a>
+    </div>
+
+    <div class="card">
+        <a href="apollo.html">🌕 Apollo Proqramı</a>
+    </div>
+
+    <div class="card">
+        <a href="hubble.html">🔭 Hubble Teleskopu</a>
+    </div>
+
+    <div class="card">
+        <a href="iss.html">🛰️ Beynəlxalq Kosmik Stansiya</a>
+    </div>
+</section>
+
+<footer>
+    © 2025 NASA və Kosmos Kəşfləri. Hazırladı: MURAD MÜRSƏLOV.
+</footer>
+
+<script>
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 150; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDuration = (1 + Math.random() * 2) + 's';
+        starsContainer.appendChild(star);
+    }
+</script>
+
+</body>
+</html>

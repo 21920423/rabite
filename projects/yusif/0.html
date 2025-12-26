@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kar Yağan Site</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: black;
+        height: 100vh;
+        width: 100vw;
+        position: relative;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Kar efekti */
+    .snowflake {
+        position: absolute;
+        top: -10px;
+        color: white;
+        font-size: 1em;
+        user-select: none;
+        pointer-events: none;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0px); opacity: 1; }
+        100% { transform: translateY(100vh); opacity: 0.5; }
+    }
+
+    /* Butonlar */
+    .button-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        gap: 50px;
+        z-index: 10;
+        position: relative;
+    }
+
+    .big-button {
+        width: 200px;
+        height: 200px;
+        border: none;
+        cursor: pointer;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.2s;
+    }
+
+    .big-button:hover {
+        transform: scale(1.1);
+    }
+</style>
+</head>
+<body>
+
+<div class="button-container">
+    <button class="big-button" onclick="location.href='1.html'" style="background-image:url('1.jpg');"></button>
+    <button class="big-button" onclick="location.href='2.html'" style="background-image:url('2.jpg');"></button>
+</div>
+
+<script>
+    // Kar oluşturma
+    const snowflakes = 100; // Kar tanesi sayısı
+
+    for(let i=0; i<snowflakes; i++){
+        let snow = document.createElement('div');
+        snow.classList.add('snowflake');
+        snow.style.left = Math.random() * window.innerWidth + 'px';
+        snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        snow.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        snow.innerHTML = '❄';
+        document.body.appendChild(snow);
+    }
+</script>
+
+</body>
+</html>

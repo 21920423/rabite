@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>LessonChat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: #0f172a; /* koyu lacivert */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .container {
+            text-align: center;
+            background: #111827;
+            padding: 50px 40px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-browser {
+            background: transparent;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+        }
+
+        .btn-browser:hover {
+            background: #1f2933;
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>LessonChat</h1>
+        <p>Dərslər üçün akademik ünsiyyət platforması</p>
+
+        <button class="btn btn-download"
+            onclick="window.location.href='http://www.mediafire.com/file/rvycmzmjnz6im4y/LessonChat_%281%29.apk'">
+            Tətbiqi Yükle
+        </button>
+
+        <button class="btn btn-browser"
+            onclick="window.location.href='chat2.html'">
+            Brauzerdən Dəvam Et
+        </button>
+
+        <footer>
+            © 2025 LessonChat
+        </footer>
+    </div>
+
+</body>
+</html>

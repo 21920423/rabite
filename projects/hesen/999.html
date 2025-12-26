@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW E38 7 Series</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #0066cc, #00aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 170, 255, 0.5);
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+        
+        .car-image {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 170, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .car-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-info {
+            background: linear-gradient(45deg, #0066cc, #0088ff);
+            color: white;
+        }
+        
+        .btn-engine {
+            background: linear-gradient(45deg, #ff6600, #ff9933);
+            color: white;
+        }
+        
+        .btn-manufacturer {
+            background: linear-gradient(45deg, #00cc66, #00ff88);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 170, 255, 0.4);
+        }
+        
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 5px solid #00aaff;
+            padding: 30px;
+            border-radius: 10px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .info-box.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .info-box h2 {
+            color: #00aaff;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .info-box p {
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        
+        .specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .spec-item {
+            background: rgba(0, 170, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .spec-label {
+            color: #00aaff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BMW E38 7 Series</h1>
+        <p class="subtitle">Lüks və Güc - 1994-2001</p>
+        
+        <img src="original.png" alt="BMW E38" class="car-image">
+        
+        <div class="button-container">
+            <button class="btn btn-info" onclick="showInfo('car')">Maşın Haqqında</button>
+            <button class="btn btn-engine" onclick="showInfo('engine')">Motor Haqqında</button>
+            <button class="btn btn-manufacturer" onclick="showInfo('manufacturer')">İstehsalçı Haqqında</button>
+        </div>
+        
+        <div id="car-info" class="info-box">
+            <h2>🚗 BMW E38 Haqqında</h2>
+            <p>BMW E38, BMW 7 seriyasının üçüncü nəslidir və 1994-2001-ci illərdə istehsal edilmişdir. Bu avtomobil öz dövrünün ən lüks və texnoloji cəhətdən ən inkişaf etmiş sedanlarından biri idi.</p>
+            
+            <div class="specs">
+                <div class="spec-item">
+                    <div class="spec-label">İstehsal İli</div>
+                    <div>1994 - 2001</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Kuzov Tipi</div>
+                    <div>Sedan (4 qapı)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Uzunluq</div>
+                    <div>5,024 - 5,124 mm</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Çəki</div>
+                    <div>1,780 - 2,035 kq</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px;"><strong>Xüsusiyyətləri:</strong></p>
+            <ul>
+                <li>İlk dəfə olaraq BMW-də xenon faralar</li>
+                <li>Naviqasiya sistemi (GPS)</li>
+                <li>Park Distance Control (PDC)</li>
+                <li>Elektron sabitlik proqramı (ESP)</li>
+                <li>İqlim kontrolu və dəri salon</li>
+                <li>Elektrik ayarlamalı oturacaqlar</li>
+            </ul>
+        </div>
+        
+        <div id="engine-info" class="info-box">
+            <h2>⚙️ Motor Xüsusiyyətləri</h2>
+            <p>E38 müxtəlif güclü və etibarlı motorlarla təchiz edilmişdir. Ən məşhur modelləri:</p>
+            
+            <div class="specs">
+                <div class="spec-item">
+                    <div class="spec-label">728i / 728iL</div>
+                    <div>2.8L inline-6, 193 at gücü</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">735i / 735iL</div>
+                    <div>3.5L V8, 235 at gücü</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">740i / 740iL</div>
+                    <div>4.4L V8, 286 at gücü</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">750i / 750iL</div>
+                    <div>5.4L V12, 326 at gücü</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px;"><strong>Texniki Detallar:</strong></p>
+            <ul>
+                <li>VANOS dəyişən klapan vaxtlaması</li>
+                <li>Avtomatik transmissiya (5-pilləli)</li>
+                <li>0-100 km/saat: 6.3-9.0 saniyə (modelə görə)</li>
+                <li>Maksimum sürət: 250 km/saat (elektron məhdudlaşdırılmış)</li>
+                <li>Yanacaq sərfi: 9-15 L/100km</li>
+                <li>Arxa təkərlərdə və ya tam ötürücüdə</li>
+            </ul>
+        </div>
+        
+        <div id="manufacturer-info" class="info-box">
+            <h2>🏭 BMW - İstehsalçı Haqqında</h2>
+            <p>BMW (Bayerische Motoren Werke AG) - Alman premium avtomobil və motosiklet istehsalçısıdır. Şirkət 1916-cı ildə Münhendə təsis edilib.</p>
+            
+            <div class="specs">
+                <div class="spec-item">
+                    <div class="spec-label">Təsis İli</div>
+                    <div>1916</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Baş Ofis</div>
+                    <div>Münhen, Almaniya</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Şüar</div>
+                    <div>"Sheer Driving Pleasure"</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Qrup Brendləri</div>
+                    <div>BMW, MINI, Rolls-Royce</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px;"><strong>7 Series Haqqında:</strong></p>
+            <ul>
+                <li>BMW-nin flaqman lüks sedan seriyası</li>
+                <li>1977-ci ildən bəri istehsal olunur</li>
+                <li>E38 - üçüncü nəsil (1994-2001)</li>
+                <li>Mercedes-Benz S-Class və Audi A8 ilə rəqabət aparır</li>
+                <li>Yüksək texnologiya və innovasiyaların ilk tətbiq edildiyi model</li>
+                <li>Dünya liderlərinin və biznes elitasının seçimi</li>
+            </ul>
+            
+            <p style="margin-top: 20px;">E38 BMW-nin "Yeni Sinfin" ("Neue Klasse") dizayn fəlsəfəsinin ən yaxşı nümunələrindən biridir və bu gün klassik avtomobil hesab olunur.</p>
+        </div>
+    </div>
+    
+    <script>
+        function showInfo(type) {
+            // Bütün info box-ları gizlət
+            document.querySelectorAll('.info-box').forEach(box => {
+                box.classList.remove('active');
+            });
+            
+            // Seçilən info box-ı göstər
+            const infoMap = {
+                'car': 'car-info',
+                'engine': 'engine-info',
+                'manufacturer': 'manufacturer-info'
+            };
+            
+            document.getElementById(infoMap[type]).classList.add('active');
+        }
+        
+        // Səhifə yüklənəndə ilk məlumatı göstər
+        window.onload = function() {
+            showInfo('car');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Günəş Sistemi</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #000; color: #fff; padding: 20px; min-height: 100vh; overflow-x: hidden; }
+
+.stars, .stars2, .stars3 {
+    position: fixed; width: 100%; height: 100%; background: url('stars.png') repeat;
+    z-index: -1; opacity: 0.35; animation: moveStars 120s linear infinite;
+}
+.stars2 { opacity: 0.25; animation-duration: 180s; }
+.stars3 { opacity: 0.18; animation-duration: 260s; }
+
+@keyframes moveStars { from { background-position: 0 0; } to { background-position: 6000px 3000px; } }
+
+h1 {
+    text-align: center; font-size: 3em; margin: 30px 0;
+    background: linear-gradient(45deg, #ffda79, #ffd700);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.container { max-width: 1400px; margin: auto; }
+
+.planets-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px; margin-top: 40px;
+}
+
+.planet-card {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 25px; border-radius: 20px; text-align: center;
+    border: 2px solid rgba(255,255,255,0.2); cursor: pointer;
+    transition: .3s ease; backdrop-filter: blur(10px);
+}
+.planet-card:hover { transform: translateY(-10px) scale(1.05); box-shadow: 0 0 30px #ffd700; }
+
+.planet-image {
+    width: 150px; height: 150px; border-radius: 50%;
+    object-fit: cover; margin: 20px auto;
+    box-shadow: 0 0 25px #fff, 0 0 60px rgba(255,255,255,0.3);
+}
+.planet-card:hover .planet-image { animation: spin 2s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg) scale(1.1); } to { transform: rotate(360deg) scale(1.1); } }
+
+.planet-name { font-size: 1.8em; font-weight: bold; margin-top: 10px; }
+
+/* Modal */
+.modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95); z-index: 2000; overflow-y: auto;
+    padding: 50px 0;
+}
+
+.modal-content {
+    width: 90%; max-width: 700px; background: #111;
+    margin: auto; padding: 30px; border-radius: 25px;
+    box-shadow: 0 0 50px #ffd700;
+    animation: zoomIn .4s ease;
+    border: 2px solid #ffd700;
+}
+
+@keyframes zoomIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.close { float: right; font-size: 35px; cursor: pointer; color: #ffd700; }
+.close:hover { color: #fff; }
+
+.modal-image {
+    width: 220px; height: 220px; border-radius: 50%; display: block;
+    margin: 20px auto; object-fit: cover; border: 3px solid #ffd700;
+}
+
+.modal-info { margin-top: 15px; font-size: 1.15em; line-height: 1.6; }
+.info-item {
+    background: rgba(255,255,255,0.05);
+    padding: 15px; border-radius: 10px; margin: 12px 0;
+    border-left: 5px solid #ffd700;
+}
+.info-item strong { color: #ffda79; }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<div class="container">
+<h1>GÜNƏŞ SİSTEMİ</h1>
+
+<div class="planets-grid">
+    <div class="planet-card" onclick="showModal('gunesh')"><img class="planet-image" src="gunes.jpg"><div class="planet-name">Günəş</div></div>
+    <div class="planet-card" onclick="showModal('ay')"><img class="planet-image" src="ay.jpg"><div class="planet-name">Ay</div></div>
+    <div class="planet-card" onclick="showModal('yer')"><img class="planet-image" src="yer.jpg"><div class="planet-name">Yer</div></div>
+    <div class="planet-card" onclick="showModal('merkuri')"><img class="planet-image" src="merkuri.jpg"><div class="planet-name">Merkuri</div></div>
+    <div class="planet-card" onclick="showModal('venera')"><img class="planet-image" src="venera.jpg"><div class="planet-name">Venera</div></div>
+    <div class="planet-card" onclick="showModal('mars')"><img class="planet-image" src="mars.jpg"><div class="planet-name">Mars</div></div>
+    <div class="planet-card" onclick="showModal('yupiter')"><img class="planet-image" src="yupiter.jpg"><div class="planet-name">Yupiter</div></div>
+    <div class="planet-card" onclick="showModal('saturn')"><img class="planet-image" src="saturn.jpg"><div class="planet-name">Saturn</div></div>
+    <div class="planet-card" onclick="showModal('uran')"><img class="planet-image" src="uran.jpg"><div class="planet-name">Uran</div></div>
+    <div class="planet-card" onclick="showModal('neptun')"><img class="planet-image" id="neptunImg"><div class="planet-name">Neptun</div></div>
+</div>
+</div>
+
+<div id="planetModal" class="modal">
+<div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div id="modalBody"></div>
+</div>
+</div>
+
+<script>
+/* Neptun şəkli avtomatik */
+function autoImage(name, callback) {
+    const ext = ["jpg","jpeg","png","webp"];
+    let index = 0;
+    function checkNext() {
+        if(index>=ext.length){callback("notfound.png");return;}
+        let url = `${name}.${ext[index]}`;
+        let img = new Image();
+        img.onload=()=>callback(url);
+        img.onerror=()=>{index++; checkNext();};
+        img.src=url;
+    }
+    checkNext();
+}
+autoImage("neptun", src=>{document.getElementById("neptunImg").src = src;});
+
+/* Planet məlumatları daha zəngin və fərqli üslubda */
+const planetData = {
+    gunesh: {
+        image:"gunes.jpg", name:"Günəş",
+        info:`
+        <div class="info-item"><strong>Növ:</strong> G tipli ulduz</div>
+        <div class="info-item"><strong>Diametr:</strong> 1,392,700 km</div>
+        <div class="info-item"><strong>Temperatur:</strong> 5500°C</div>
+        <div class="info-item"><strong>Yaş:</strong> 4.6 milyard il</div>
+        <div class="info-item"><strong>Peyklər:</strong> Yox</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Günəşin enerjisi Yerə 8 dəqiqə 20 saniyəyə çatır.</div>
+        `
+    },
+    ay: {
+        image:"ay.jpg", name:"Ay",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 3,474 km</div>
+        <div class="info-item"><strong>Məsafə:</strong> 384,400 km</div>
+        <div class="info-item"><strong>Yüzey Temperaturu:</strong> -173°C ~ 127°C</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Ay Yerin tək peykidir və hər zaman bir tərəfini göstərir.</div>
+        `
+    },
+    yer: {
+        image:"yer.jpg", name:"Yer",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 12,742 km</div>
+        <div class="info-item"><strong>Məsafə Günəşdən:</strong> 149.6 mln km</div>
+        <div class="info-item"><strong>Peyklər:</strong> Ay</div>
+        <div class="info-item"><strong>Yaşayış:</strong> İnsanlar, bitkilər, heyvanlar</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Yer atmosferi həyat üçün ideal oksigen və azot qarışığına malikdir.</div>
+        `
+    },
+    merkuri: {
+        image:"merkuri.jpg", name:"Merkuri",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 4,879 km</div>
+        <div class="info-item"><strong>Məsafə Günəşdən:</strong> 57.9 mln km</div>
+        <div class="info-item"><strong>Temperatur:</strong> -173°C ~ 427°C</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Merkuri ən sürətli fırlanan planetdir.</div>
+        `
+    },
+    venera: {
+        image:"venera.jpg", name:"Venera",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 12,104 km</div>
+        <div class="info-item"><strong>Məsafə Günəşdən:</strong> 108.2 mln km</div>
+        <div class="info-item"><strong>Temperatur:</strong> 465°C</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Venera atmosferində sülfür turşusu buludları var.</div>
+        `
+    },
+    mars: {
+        image:"mars.jpg", name:"Mars",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 6,779 km</div>
+        <div class="info-item"><strong>Məsafə Günəşdən:</strong> 227.9 mln km</div>
+        <div class="info-item"><strong>Temperatur:</strong> -87°C ~ -5°C</div>
+        <div class="info-item"><strong>Peyklər:</strong> Phobos, Deimos</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Marsda ən yüksək dağ Olympus Mons və ən dərin vadı Valles Marineris yerləşir.</div>
+        `
+    },
+    yupiter: {
+        image:"yupiter.jpg", name:"Yupiter",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 139,820 km</div>
+        <div class="info-item"><strong>Məsafə Günəşdən:</strong> 778.5 mln km</div>
+        <div class="info-item"><strong>Peyklər:</strong> 79+</div>
+        <div class="info-item"><strong>Tip:</strong> Qaz nəhəngi</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Böyük Qırmızı Ləkə fırtına 300 ildən çoxdur davam edir.</div>
+        `
+    },
+    saturn: {
+        image:"saturn.jpg", name:"Saturn",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 116,460 km</div>
+        <div class="info-item"><strong>Məsafə Günəşdən:</strong> 1.434 mlrd km</div>
+        <div class="info-item"><strong>Halqalar:</strong> Var</div>
+        <div class="info-item"><strong>Peyklər:</strong> 82+</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Saturnun halqaları buz və daşlardan ibarətdir.</div>
+        `
+    },
+    uran: {
+        image:"uran.jpg", name:"Uran",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 50,724 km</div>
+        <div class="info-item"><strong>Məsafə Günəşdən:</strong> 2.871 mlrd km</div>
+        <div class="info-item"><strong>Fırlanma:</strong> Yan tərəfinə fırlanır</div>
+        <div class="info-item"><strong>Peyklər:</strong> 27</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Uran göy və yaşıl tonlarda görünür, çünki metan qazı qırmızı işığı udur.</div>
+        `
+    },
+    neptun: {
+        image:"neptun.jpg", name:"Neptun",
+        info:`
+        <div class="info-item"><strong>Diametr:</strong> 49,244 km</div>
+        <div class="info-item"><strong>Məsafə Günəşdən:</strong> 4.495 mlrd km</div>
+        <div class="info-item"><strong>Küləklər:</strong> 2100 km/s</div>
+        <div class="info-item"><strong>Peyklər:</strong> 14+</div>
+        <div class="info-item"><strong>Maraqlı fakt:</strong> Neptun çox uzaqda olduğundan çox soyuq və fırtınalıdır.</div>
+        `
+    }
+};
+
+/* Modal funksiyaları */
+function showModal(planet) {
+    const data = planetData[planet];
+    document.getElementById("modalBody").innerHTML = `
+        <img class="modal-image" src="${data.image}">
+        <h2 style="text-align:center; margin-top:10px;">${data.name}</h2>
+        <div class="modal-info">${data.info}</div>
+    `;
+    document.getElementById("planetModal").style.display = "block";
+}
+function closeModal() { document.getElementById("planetModal").style.display = "none"; }
+window.onclick = function(e){ if(e.target === document.getElementById("planetModal")){ closeModal(); } }
+</script>
+</body>
+</html>

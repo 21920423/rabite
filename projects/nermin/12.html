@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Qarabağ Həqiqətləri</title>
+  <meta name="description" content="Qarabağ müharibələri haqqında obyektiv və tədris yönümlü mənbə">
+  <style>
+    :root{--bg1:#0b3d91;--bg2:#c1121f;--bg3:#2b8f2b;--card:#ffffff11;--muted:#dbe7f7}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--bg1),var(--bg2),var(--bg3));color:#fff}
+    .wrap{max-width:1100px;margin:24px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:70px;height:70px;border-radius:8px;overflow:hidden;flex-shrink:0}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    h1{margin:0;font-size:28px}
+    .lead{color:rgba(255,255,255,0.9);margin-top:6px}
+
+    main{margin-top:18px;background:rgba(0,0,0,0.25);padding:18px;border-radius:12px}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:2fr 1fr}}
+
+    section{background:var(--card);padding:14px;border-radius:10px}
+    h2{margin:6px 0 10px}
+    p{color:#f0f6ff}
+    .muted{color:#d7e6ff}
+
+    /* Map */
+    .map{width:100%;height:260px;background:#ffffff11;border-radius:8px;display:flex;align-items:center;justify-content:center}
+
+    /* Gallery */
+    .gallery{display:flex;gap:10px;flex-wrap:wrap}
+    .gallery img{width:calc(50% - 5px);max-width:48%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer}
+    @media(min-width:700px){.gallery img{width:calc(50% - 5px)}}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center}
+    .modal .box{background:#fff;color:#001;padding:18px;border-radius:10px;max-width:720px;width:92%}
+    .close{float:right;cursor:pointer;padding:4px 8px;border-radius:6px}
+
+    footer{margin-top:12px;color:#e8f0ff;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><img src="susa_qalasi.jpg" alt="Şuşa Qalası"></div>
+      <div>
+        <h1>Qarabağ Həqiqətləri</h1>
+        <div class="lead">Məqsəd: Qarabağ müharibələri haqqında obyektiv və tədris yönümlü resurs təqdim etmək</div>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid">
+        <div>
+          <section id="intro">
+            <h2>Ana səhifə — qısa giriş</h2>
+            <p class="muted">Bu sayt Qarabağ bölgəsinin tarixi, etnik tərkibi, münaqişənin başlanması, qaçqınlıq məsələsi və son 44 günlük müharibə daxil olmaqla əsas hadisələri obyektiv faktlar əsasında təqdim edir. Məqsəd tədris, məlumatlandırma və tarixi mənbə yaratmaqdır.</p>
+          </section>
+
+          <section id="history" style="margin-top:12px">
+            <h2>Qarabağın qısa tarixi</h2>
+            <p><strong>Qədim dövrlər:</strong> Qarabağ ərazisi tarix boyunca müxtəlif dövlətlərin və mədəniyyətlərin təsiri altında olmuşdur. Arxeoloji və tarixi mənbələrə görə bölgədə qədim yaşayış məskənləri, qalalar və məbədlər mövcud olub.</p>
+            <p><strong>Müasir dövrə qədər:</strong> XIX və XX əsrlərdə bölgə müxtəlif imperiyalar və siyasi qurumların sərhədində yerləşib. Sovet dövründə isə Qarabağ inzibati baxımdan müəyyən formatda təşkil edilmiş, etnik və inzibati məsələlər kompleks şəkildə həll olunub və zaman-zaman gərginliklər müşahidə olunub.</p>
+          </section>
+
+          <section id="demography" style="margin-top:12px">
+            <h2>Əhalinin etnik tərkibi</h2>
+            <p>Tarixən Qarabağda müxtəlif etnik qruplar yaşamışdır. XX əsrdən əvvəl və sovet dövründə etnik tərkibdə dəyişikliklər baş vermişdir. Bu bölmədə ümumi, tarixi və statistik məlumatlar obyektiv şəkildə təqdim edilir.</p>
+          </section>
+
+          <section id="conflict-start" style="margin-top:12px">
+            <h2>Münaqişənin başlanması (1988 və sonrası)</h2>
+            <p>1988-ci ildə etnik gərginliklər və siyasi etirazlar fonunda Dağlıq Qarabağdakı vəziyyət sürətlə kəskinləşdi. Sovet İttifaqının dağılması nəticəsində yaranan boşluq və milli hərəkatlar regionda yeni siyasi reallıqlar yaratdı. 1988–1994-cü illər arasında silahlı qarşıdurmalar, məskunlaşma dəyişiklikləri və qaçqın-məcburi köçkün problemləri ortaya çıxdı.</p>
+            <p class="muted">Burada hadisələr obyektiv faktlarla təqdim olunur: ilk toqquşmalar, məcburi köçkünlük və humanitar nəticələr.</p>
+          </section>
+
+          <section id="refugees" style="margin-top:12px">
+            <h2>Qaçqın və məcburi köçkün məsələsi</h2>
+            <p>Münaqişə minlərlə insanın yerindən olmasına səbəb oldu. Qaçqınlıq və məcburi köçkünlük regional və beynəlxalq humanitar təşkilatların müdaxiləsinə gətirib çıxardı. Bu bölmə məcburi köçkünlərin vəziyyətini, yerləşdirilməsini və bərpa çağırışlarını ümumi məlumat şəklində təqdim edir.</p>
+          </section>
+
+          <section id="war44" style="margin-top:12px">
+            <h2>44 günlük Vətən müharibəsi (2020)</h2>
+            <p>2020-ci ilin payızında baş verən 44 günlük hərbi əməliyyatlar regionda yeni dövr açdı. Müharibənin əsas istiqamətləri arasında Füzuli, Cəbrayıl və Şuşa kimi ərazilər vardı. Hərəkətlər və əməliyyatların istiqamətləri taktiki və strateji məqsədlərə əsaslanırdı.</p>
+            <p><strong>10 noyabr 2020 Bəyanatı:</strong> Rəsmi razılaşma əsasında atəşkəsə dair bəyanat verildi, bu bəyanat müharibənin sonunu müəyyən etdi və razılaşma şərtləri çərçivəsində bölgədə yeni idarəçilik və yerləşmə məsələləri üzrə addımlar atıldı.</p>
+            <p class="muted"><strong>Şuşanın azad edilməsi və döyüşlər:</strong> Şuşa əməliyyatları və şəhərin alınması müharibədə həm taktiki, həm də simvolik əhəmiyyət kəsb etdi. Şuşanın strateji mövqeyi (hündürlük və inzibati-mədəni mərkəz kimi) nəzərə alınaraq əməliyyatlar planlaşdırılmışdı.</p>
+          </section>
+
+        </div>
+
+        <aside>
+          <section>
+            <h2>Xəritə və simvolik şəkillər</h2>
+            <div class="map" id="map"> <!-- buraya interaktiv xəritə əlavə edilə bilər -->
+              <div style="text-align:center">Xəritə: Qarabağ bölgəsi (interaktiv xəritə əlavə edilə bilər)</div>
+            </div>
+
+            <h3 style="margin-top:12px">Simvolik şəkillər</h3>
+            <div class="gallery">
+              <img src="1.jpg" alt="Şuşa — Qala" onclick="openModal('1','Şuşa qalası — qısa məlumat: Şuşa Qarabağın mədəni və strateji mərkəzlərindən biridir. Tarixi abidələri və strateji yerləşməsi ilə seçilir.')">
+              <img src="2.jpg" alt="Çıdır düzü" onclick="openModal('2','Çıdır düzü — qısa məlumat: Çıdır düzü Qarabağın təbii landşaftlarından biridir və regionun simvolik məkanlarından hesab olunur.')">
+              <img src="3.jpg" alt="Xəritə nümunəsi" onclick="openModal('3','Xəritə — qısa məlumat: Bu şəkil bölgənin ümumi coğrafi yerləşməsini göstərən nümunə xəritədir.')">
+              <img src="4.jpg" alt="Simvolik görüntü" onclick="openModal('4','Simvolik şəkil — qısa məlumat: Bölgənin mədəni irsini və təbiətini əks etdirən simvolik görüntüdir.')">
+            </div>
+
+            <p class="muted" style="margin-top:10px">Qalereyadakı hər şəkilin üzərinə kliklə həmin şəkil haqqında qısa məlumat pəncərəsi açılır. Şəkillər serverə yüklənəndən sonra fayl adlarını (1.jpg, 2.jpg...) eyni qovluqda saxla.</p>
+          </section>
+
+          <section style="margin-top:12px">
+            <h2>Saytın məqsədi</h2>
+            <p>Bu saytın məqsədi: tədris məqsədli, məlumatlandırıcı və obyektiv yanaşma ilə Qarabağ müharibələri barədə faktlar və qısa analiz təqdim etməkdir. Mənbələrə istinad və əlavə arxiv materialları bölməsi gələcəkdə əlavə edilə bilər.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section style="margin-top:16px">
+        <h2>Qısa qeyd</h2>
+        <p class="muted">Bu səhifə ümumi və obyektiv məlumat verir. Tədris materialı olaraq istifadə edilə bilər. Mətnlər daha da genişləndirilmək və mənbə ilə dəstəklənmək üçün istəyə görə əlavə redaktə oluna bilər.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <?php echo date('Y'); ?> Qarabağ Həqiqətləri — Məlumatlandırıcı tədris resursu</div>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong id="modalTitle">Başlıq</strong>
+        <span class="close" onclick="closeModal()">X</span>
+      </div>
+      <div id="modalText" style="margin-top:8px;color:#123"></div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id,text){
+      document.getElementById('modalTitle').innerText = 'Şəkil ' + id;
+      document.getElementById('modalText').innerText = text;
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal(){ document.getElementById('modal').style.display = 'none'; }
+  </script>
+</body>
+</html><!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Qarabağ Həqiqətləri</title>
+  <meta name="description" content="Qarabağ müharibələri haqqında obyektiv və tədris yönümlü mənbə">
+  <style>
+    :root{--bg1:#0b3d91;--bg2:#c1121f;--bg3:#2b8f2b;--card:#ffffff11;--muted:#dbe7f7}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--bg1),var(--bg2),var(--bg3));color:#fff}
+    .wrap{max-width:1100px;margin:24px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:70px;height:70px;border-radius:8px;overflow:hidden;flex-shrink:0}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    h1{margin:0;font-size:28px}
+    .lead{color:rgba(255,255,255,0.9);margin-top:6px}
+
+    main{margin-top:18px;background:rgba(0,0,0,0.25);padding:18px;border-radius:12px}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:2fr 1fr}}
+
+    section{background:var(--card);padding:14px;border-radius:10px}
+    h2{margin:6px 0 10px}
+    p{color:#f0f6ff}
+    .muted{color:#d7e6ff}
+
+    /* Map */
+    .map{width:100%;height:260px;background:#ffffff11;border-radius:8px;display:flex;align-items:center;justify-content:center}
+
+    /* Gallery */
+    .gallery{display:flex;gap:10px;flex-wrap:wrap}
+    .gallery img{width:calc(50% - 5px);max-width:48%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer}
+    @media(min-width:700px){.gallery img{width:calc(50% - 5px)}}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center}
+    .modal .box{background:#fff;color:#001;padding:18px;border-radius:10px;max-width:720px;width:92%}
+    .close{float:right;cursor:pointer;padding:4px 8px;border-radius:6px}
+
+    footer{margin-top:12px;color:#e8f0ff;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <d
+
+    

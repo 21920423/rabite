@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Paris Turu</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f4f4f4;color:#333}
+
+header{
+  background:#0a3d62;
+  color:#fff;
+  padding:15px 30px
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:30px
+}
+
+.main-img{
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:10px
+}
+
+.gallery{
+  display:flex;
+  gap:10px;
+  margin-top:15px
+}
+
+.gallery img{
+  width:30%;
+  height:150px;
+  object-fit:cover;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.3s
+}
+
+.gallery img:hover{transform:scale(1.05)}
+
+.info{
+  margin-top:20px;
+  line-height:1.7
+}
+
+button{
+  margin-top:20px;
+  padding:10px 15px;
+  background:#0a3d62;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Paris Turu</h2>
+</header>
+
+<div class="container">
+
+  <img src="images/paris.jpg" class="main-img">
+
+  <div class="gallery">
+    <img src="images/Luvr.jpg">
+    <img src="images/sena.jpg">
+    <img src="images/otel.jpg">
+  </div>
+
+  <div class="info">
+    <p>🗓 <b>Müddət:</b> 5 gün</p>
+    <p>💰 <b>Qiymət:</b> 1200 AZN</p>
+    <p>📍 <b>Şəhər:</b> Paris, Fransa</p>
+
+    <p>
+      ✨ Bu tur çərçivəsində Eyfel qülləsi, Luvr muzeyi,
+      Sena çayı gəzintisi və komfortlu otel daxil olmaqla
+      unudulmaz səyahət təklif olunur.
+    </p>
+  </div>
+
+  <button onclick="window.location.href='index.html'">
+    ← Ana səhifəyə qayıt
+  </button>
+
+</div>
+
+</body>
+</html>

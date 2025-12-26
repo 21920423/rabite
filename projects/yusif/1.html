@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dama Oyunu | Single & Online</title>
+
+<style>
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at top,#2b2b2b,#0f0f0f);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  color:white;
+}
+.container{
+  text-align:center;
+  padding:20px 30px;
+  background:rgba(0,0,0,0.45);
+  border-radius:16px;
+  box-shadow:0 0 30px rgba(0,0,0,0.6);
+}
+button{
+  padding:10px 18px;
+  margin:6px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#ff9800,#ff5722);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+button:hover{transform:scale(1.08);}
+input,select{
+  padding:8px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+  margin:4px;
+  text-align:center;
+}
+#board{
+  display:grid;
+  grid-template-columns:repeat(8,60px);
+  grid-template-rows:repeat(8,60px);
+  margin-top:15px;
+}
+.cell{width:60px;height:60px;display:flex;justify-content:center;align-items:center;}
+.dark{background:#3a3a3a;}
+.light{background:#bdbdbd;}
+.piece{
+  width:42px;height:42px;border-radius:50%;
+  cursor:pointer;transition:.2s;
+}
+.piece:hover{transform:scale(1.15);}
+.player1{background:radial-gradient(circle,#ff5252,#b71c1c);}
+.player2{background:radial-gradient(circle,#555,#000);}
+.selected{
+  box-shadow:0 0 0 4px gold,0 0 20px gold;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 4px gold,0 0 10px gold;}
+  50%{box-shadow:0 0 0 6px gold,0 0 25px gold;}
+  100%{box-shadow:0 0 0 4px gold,0 0 10px gold;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>♟️ Dama Oyunu</h2>
+
+  <button onclick="startSingle()">🤖 Singleplayer</button>
+  <button onclick="createRoom()">🌐 Host</button><br>
+
+  <input id="roomInput" placeholder="Oda Kodu">
+  <button onclick="joinRoom()">🔗 Join</button><br>
+
+  <select id="botLevel">
+    <option value="easy">Easy</option>
+    <option value="medium">Medium</option>
+    <option value="hard">Hard</option>
+  </select>
+
+  <p id="info"></p>
+  <div id="board"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set, update, onValue } 
+from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+/* ===== FIREBASE ===== */
+const firebaseConfig={
+  apiKey:"AIzaSyCbV4f-sa9UMx6aitp7KfPjGXO8WmasFmU",
+  authDomain:"dama-a60e0.firebaseapp.com",
+  databaseURL:"https://dama-a60e0-default-rtdb.firebaseio.com",
+  projectId:"dama-a60e0",
+  storageBucket:"dama-a60e0.firebasestorage.app",
+  messagingSenderId:"671864306474",
+  appId:"1:671864306474:web:825331ff5f174a60207c53"
+};
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+
+/* ===== OYUN ===== */
+let board=[],selected=null,turn=1;
+let mode="single"; // single | online
+let player=1,roomId="";
+
+const boardDiv=document.getElementById("board");
+const info=document.getElementById("info");
+
+/* ===== BAŞLAT ===== */
+function initBoard(){
+  board=Array(8).fill().map(()=>Array(8).fill(0));
+  for(let y=0;y<3;y++)for(let x=0;x<8;x++)if((x+y)%2)board[y][x]=2;
+  for(let y=5;y<8;y++)for(let x=0;x<8;x++)if((x+y)%2)board[y][x]=1;
+  turn=1;
+  draw();
+}
+
+/* ===== SINGLEPLAYER ===== */
+window.startSingle=function(){
+  mode="single";
+  player=1;
+  info.innerText="Singleplayer - Bot oynuyor";
+  initBoard();
+}
+
+/* ===== ONLINE ===== */
+window.createRoom=function(){
+  mode="online";
+  player=1;
+  roomId=Math.random().toString(36).substring(2,8).toUpperCase();
+  initBoard();
+  set(ref(db,"rooms/"+roomId),{board,turn});
+  info.innerText="Oda Kodu: "+roomId;
+  listen();
+}
+window.joinRoom=function(){
+  mode="online";
+  player=2;
+  roomId=document.getElementById("roomInput").value.toUpperCase();
+  if(!roomId)return;
+  info.innerText="Bağlanıldı: "+roomId;
+  listen();
+}
+function listen(){
+  onValue(ref(db,"rooms/"+roomId),s=>{
+    if(!s.val())return;
+    board=s.val().board;
+    turn=s.val().turn;
+    draw();
+  });
+}
+
+/* ===== ÇİZİM ===== */
+function draw(){
+  boardDiv.innerHTML="";
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+    let c=document.createElement("div");
+    c.className="cell "+((x+y)%2?"dark":"light");
+    if(board[y][x]){
+      let p=document.createElement("div");
+      p.className="piece "+(board[y][x]==1?"player1":"player2");
+      if(selected&&selected.x==x&&selected.y==y)p.classList.add("selected");
+      p.onclick=()=>select(x,y);
+      c.appendChild(p);
+    }
+    c.onclick=()=>move(x,y);
+    boardDiv.appendChild(c);
+  }
+}
+
+/* ===== OYUNCU ===== */
+function select(x,y){
+  if(board[y][x]==player && turn==player)
+    selected={x,y};
+}
+
+function move(x,y){
+  if(!selected||turn!=player)return;
+  let dx=x-selected.x, dy=y-selected.y;
+  let dir=player==1?-1:1;
+
+  if(Math.abs(dx)==1 && dy==dir && board[y][x]==0){
+    board[y][x]=player; board[selected.y][selected.x]=0; endTurn();
+  }
+  if(Math.abs(dx)==2 && dy==dir*2){
+    let mx=(x+selected.x)/2,my=(y+selected.y)/2;
+    if(board[my][mx]==(player==1?2:1)&&board[y][x]==0){
+      board[y][x]=player; board[selected.y][selected.x]=0; board[my][mx]=0; endTurn();
+    }
+  }
+}
+
+function endTurn(){
+  selected=null;
+  turn=turn==1?2:1;
+
+  if(mode=="online"){
+    update(ref(db,"rooms/"+roomId),{board,turn});
+  }else{
+    draw();
+    if(turn==2)setTimeout(botMove,400);
+  }
+}
+
+/* ===== BOT ===== */
+function botMove(){
+  let moves=[],eats=[];
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(board[y][x]==2){
+    [[-2,2],[2,2]].forEach(d=>{
+      let nx=x+d[0],ny=y+d[1],mx=x+d[0]/2,my=y+d[1]/2;
+      if(board[my]?.[mx]==1&&board[ny]?.[nx]==0)
+        eats.push({x,y,nx,ny,mx,my});
+    });
+    [[-1,1],[1,1]].forEach(d=>{
+      let nx=x+d[0],ny=y+d[1];
+      if(board[ny]?.[nx]==0)
+        moves.push({x,y,nx,ny});
+    });
+  }
+  let level=document.getElementById("botLevel").value;
+  let m=eats.length?eats[Math.floor(Math.random()*eats.length)]
+                  :moves[Math.floor(Math.random()*moves.length)];
+  if(!m)return;
+
+  board[m.ny][m.nx]=2;
+  board[m.y][m.x]=0;
+  if(m.mx!==undefined)board[m.my][m.mx]=0;
+
+  turn=1;
+  draw();
+}
+</script>
+
+</body>
+</html>

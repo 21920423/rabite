@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nasa Telecom — Gelişmiş</title>
+<style>
+:root{
+  --bg:#f4f6fa; --card:#fff; --accent:#2563eb; --accent2:#16a34a;
+  --muted:#6b7280; --radius:14px; --maxwidth:1200px; font-family:Inter,system-ui,Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);padding:28px;display:flex;justify-content:center;color:#0f172a}
+.container{width:100%;max-width:var(--maxwidth)}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;}
+header h1{font-size:22px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.lang-btn{width:36px;height:28px;border:1px solid #000;display:inline-flex;justify-content:center;align-items:center;font-weight:700;cursor:pointer;font-size:12px;background:#fff;border-radius:8px;}
+.searchbox input{padding:10px 14px;border-radius:10px;border:1px solid #d1d5db;width:240px}
+.cart-btn{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.12);}
+.cart-btn span{background:#fff;color:var(--accent);padding:2px 6px;border-radius:6px;margin-left:6px;font-size:13px;}
+.fav-btn{background:#dc2626;color:#fff;padding:10px 14px;border:none;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.12);}
+.cardpay-btn{background:#fff;border:1px solid #ccc;border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 10px rgba(0,0,0,.12);}
+.controls-row {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:14px;}
+.card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:0 5px 18px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:12px;position:relative;}
+.img-wrap{height:240px;display:flex;justify-content:center;align-items:center;background:#eef2ff;border-radius:12px;overflow:hidden;}
+.img-wrap img{max-width:100%;max-height:100%;object-fit:contain;}
+h3{font-size:18px;font-weight:600}
+.price{color:var(--accent);font-size:18px;font-weight:700}
+.add-btn{background:var(--accent2);color:#fff;border:none;border-radius:10px;padding:10px;cursor:pointer;font-size:15px;font-weight:600;}
+.details-btn{background:#475569;color:#fff;border:none;border-radius:10px;padding:8px;cursor:pointer;font-size:14px;}
+.details{background:#f1f5f9;border-radius:10px;padding:10px;font-size:14px;display:none;margin-top:5px;white-space: pre-line;}
+
+#cart-panel, #fav-panel, #cardpay-panel{
+  position:fixed;
+  right:-380px;
+  top:0;
+  width:360px;
+  height:100%;
+  background:#fff;
+  padding:20px;
+  transition:.28s ease;
+  box-shadow:-6px 0 20px rgba(0,0,0,.15);
+  display:flex;
+  flex-direction:column;
+  z-index:1200;
+}
+#cart-panel.open, #fav-panel.open, #cardpay-panel.open{right:0}
+
+.cart-item, .fav-item{padding:10px 0;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;}
+.remove-btn{background:#ef4444;color:white;border:none;border-radius:6px;padding:6px 8px;font-size:13px;cursor:pointer;}
+#closeCart, #closeFav, #closeCardPay{background:none;border:none;font-size:22px;color:var(--accent);font-weight:bold;cursor:pointer;}
+#closeCart:hover, #closeFav:hover, #closeCardPay:hover{color:red;}
+
+.heart{position:absolute;top:16px;right:16px;font-size:22px;color:#dc2626;cursor:pointer;transition:0.3s;}
+.heart.off{color:#ccc;}
+.heart:hover{transform:scale(1.2);}
+
+#cardInput{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;margin-top:10px;}
+#addCardBtn{background:#16a34a;color:white;padding:12px;border:none;border-radius:10px;font-size:17px;font-weight:600;cursor:pointer;margin-top:10px;}
+
+.whatsapp-wrap{display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;}
+.whatsapp-wrap img{height:20px}
+
+@media (max-width:760px){
+  header{gap:12px}
+  .searchbox input{width:160px}
+}
+
+/* small helper styles for empty state */
+.empty-note{color:var(--muted);padding:12px;border-radius:8px;background:#fbfbfb;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px;">
+    <div class="logo-area" style="display:flex;align-items:center;gap:10px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="Nasa Logo" style="height:30px;">
+      <h1 id="brand-name">Nasa Telecom</h1>
+      <div style="display:flex;align-items:center;gap:8px;margin-left:8px;">
+        <button class="lang-btn" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="searchbox">
+        <input id="search" type="search" data-tr="Model axtar..." data-en="Search model..." data-ru="Поиск модели..." placeholder="Model axtar...">
+      </div>
+
+      <a id="whatsapp-btn" class="whatsapp-wrap" href="#" title="WhatsApp ilə əlaqə">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        <span id="whatsapp-text" data-tr="Reklam və Şikayətlərinizlə bağlı" data-en="Regarding Ads and Complaints" data-ru="По поводу рекламы и жалоб">Reklam və Şikayətlərinizlə bağlı</span>
+        <span style="margin-left:6px;font-weight:700;">(+994 50 250 69 53)</span>
+      </a>
+
+      <button class="fav-btn" id="openFav" data-tr="Favori" data-en="Favorites" data-ru="Избранное">Favori <span id="favCount">0</span></button>
+
+      <button class="cart-btn" id="openCart" data-tr="Səbət" data-en="Cart" data-ru="Корзина">Səbət <span id="cartCount">0</span></button>
+
+      <button class="cardpay-btn" id="openCardPay" title="Kart əlavə et">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa" style="height:18px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" style="height:18px;">
+      </button>
+    </div>
+  </header>
+
+  <main class="grid" id="products"></main>
+</div>
+
+<!-- CART PANEL -->
+<div id="cart-panel">
+  <h2 id="cart-title" style="display:flex;justify-content:space-between;align-items:center;">
+    <span data-tr="Səbət" data-en="Cart" data-ru="Корзина">Səbət</span>
+    <button id="closeCart">&times;</button>
+  </h2>
+
+  <div id="cart-items"></div>
+
+  <div id="total" style="margin-top:12px;">Toplam: 0 AZN</div>
+
+  <button id="payBtn" style="margin-top:16px;background:#2563eb;color:#fff;padding:12px;border:none;border-radius:10px;font-size:17px;font-weight:600;cursor:pointer;display:none;">
+    Ödəniş et
+  </button>
+</div>
+
+<!-- FAVORİ PANEL -->
+<div id="fav-panel">
+  <h2 id="fav-title" style="display:flex;justify-content:space-between;align-items:center;">
+    <span data-tr="Favori" data-en="Favorites" data-ru="Избранное">Favori</span>
+    <button id="closeFav">&times;</button>
+  </h2>
+  <div id="fav-items"></div>
+</div>
+
+<!-- CARD PAY PANEL -->
+<div id="cardpay-panel">
+  <h2 style="display:flex;justify-content:space-between;align-items:center;">
+    <span data-tr="Kart əlavə et" data-en="Add Card" data-ru="Добавить карту">Kart əlavə et</span>
+    <button id="closeCardPay">&times;</button>
+  </h2>
+
+  <label style="margin-top:10px;font-weight:600;" data-tr="Kart nömrəsi:" data-en="Card number:" data-ru="Номер карты:">Kart nömrəsi:</label>
+  <input id="cardInput" type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
+
+  <button id="addCardBtn">Əlavə et</button>
+</div>
+
+<script>
+// Məhsullar
+const phones = [
+  {nameTr:"iPhone 17 Pro", nameEn:"iPhone 17 Pro", nameRu:"iPhone 17 Pro", price:3799, ram:"12GB", storage:"256GB", camera:"48MP", battery:"3500mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg"},
+  {nameTr:"iPhone 17 Pro Max", nameEn:"iPhone 17 Pro Max", nameRu:"iPhone 17 Pro Max", price:4199, ram:"12GB", storage:"512GB", camera:"48MP (periskop)", battery:"4800mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg"},
+  {nameTr:"iPhone 16", nameEn:"iPhone 16", nameRu:"iPhone 16", price:2100, ram:"8GB", storage:"256GB", camera:"48MP", battery:"3400mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg"},
+  {nameTr:"iPhone 16 Pro Max", nameEn:"iPhone 16 Pro Max", nameRu:"iPhone 16 Pro Max", price:2999, ram:"8GB", storage:"256GB", camera:"48MP (5x zoom)", battery:"4500mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg"},
+  {nameTr:"iPhone 16 Pro", nameEn:"iPhone 16 Pro", nameRu:"iPhone 16 Pro", price:2650, ram:"8GB", storage:"256GB", camera:"48MP", battery:"3274mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro.jpg"},
+  {nameTr:"iPhone 15 Pro Max", nameEn:"iPhone 15 Pro Max", nameRu:"iPhone 15 Pro Max", price:2700, ram:"8GB", storage:"256GB", camera:"48MP (5x zoom)", battery:"4422mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"},
+  {nameTr:"iPhone 15 Pro", nameEn:"iPhone 15 Pro", nameRu:"iPhone 15 Pro", price:2499, ram:"8GB", storage:"256GB", camera:"48MP", battery:"3500mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro.jpg"},
+  {nameTr:"iPhone 14 Pro", nameEn:"iPhone 14 Pro", nameRu:"iPhone 14 Pro", price:2200, ram:"8GB", storage:"256GB", camera:"48MP (periskop)", battery:"4600mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro.jpg"},
+  {nameTr:"iPhone 13 Pro", nameEn:"iPhone 13 Pro", nameRu:"iPhone 13 Pro", price:1800, ram:"8GB", storage:"128GB", camera:"48MP", battery:"3300mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13-pro.jpg"},
+  {nameTr:"iPhone 13 Pro Max", nameEn:"iPhone 13 Pro Max", nameRu:"iPhone 13 Pro Max", price:2000, ram:"8GB", storage:"256GB", camera:"48MP (5x zoom)", battery:"4600mAh", img:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13-pro-max.jpg"}
+];
+
+const products = document.getElementById('products');
+let currentLang = 'tr';
+let cart = [];
+let fav = [];
+
+function renderPhones(lang = currentLang){
+  products.innerHTML = '';
+  phones.forEach(phone => {
+    const key = 'name' + (lang.charAt(0).toUpperCase() + lang.slice(1));
+    const pname = phone[key];
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.price = phone.price;
+    card.innerHTML = `
+      <div class="img-wrap"><img src="${phone.img}" alt="${pname}"></div>
+      <span class="heart off">&#10084;</span>
+      <h3 class="product-name">${pname}</h3>
+      <div class="price">${phone.price} AZN</div>
+      <button class="details-btn" data-tr="Detallar" data-en="Details" data-ru="Детали">Detallar</button>
+      <div class="details">• RAM: ${phone.ram}<br>• Yaddaş: ${phone.storage}<br>• Kamera: ${phone.camera}<br>• Batareya: ${phone.battery}</div>
+      <button class="add-btn" data-tr="Səbətə əlavə et" data-en="Add to Cart" data-ru="Добавить в корзину">Səbətə əlavə et</button>
+    `;
+    products.appendChild(card);
+  });
+  attachCardEvents();
+  document.querySelectorAll('.details-btn').forEach(b => b.textContent = b.dataset[currentLang]);
+  document.querySelectorAll('.add-btn').forEach(b => b.textContent = b.dataset[currentLang]);
+}
+
+function attachCardEvents(){
+  document.querySelectorAll('.details-btn').forEach(btn => {
+    btn.onclick = () => {
+      const box = btn.nextElementSibling;
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    };
+  });
+
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.onclick = () => {
+      const card = btn.closest('.card');
+      const name = card.querySelector('.product-name').textContent;
+      const priceText = card.querySelector('.price').textContent.replace(/[^\d]/g,'');
+      const price = Number(priceText) || Number(card.dataset.price) || 0;
+      cart.push({name, price});
+      // Səbət panelini avtomatik açır
+      document.getElementById('cart-panel').classList.add('open');
+      renderCart();
+    };
+  });
+
+  document.querySelectorAll('.heart').forEach(h => {
+    h.onclick = () => {
+      const card = h.closest('.card');
+      const name = card.querySelector('.product-name').textContent;
+      const price = Number(card.dataset.price);
+      if(h.classList.contains('off')){
+        h.classList.remove('off');
+        fav.push({name, price});
+      } else {
+        h.classList.add('off');
+        fav = fav.filter(f => f.name !== name);
+      }
+      renderFav();
+    };
+  });
+}
+
+renderPhones();
+
+// CART logic
+const cartBtn = document.getElementById('openCart');
+const cartPanel = document.getElementById('cart-panel');
+const cartItems = document.getElementById('cart-items');
+const cartCount = document.getElementById('cartCount');
+const totalEl = document.getElementById('total');
+const payBtn = document.getElementById('payBtn');
+
+document.getElementById('closeCart').onclick = () => cartPanel.classList.remove('open');
+cartBtn.onclick = () => cartPanel.classList.toggle('open');
+
+function renderCart(){
+  cartItems.innerHTML = '';
+  let total = 0;
+  if(cart.length === 0){
+    cartItems.innerHTML = '<div class="empty-note">Səbət boşdur</div>';
+    payBtn.style.display = 'none';
+  } else {
+    cart.forEach((item, idx) => {
+      total += Number(item.price) || 0;
+      cartItems.innerHTML += `<div class="cart-item"><span>${item.name}</span><strong>${item.price} AZN</strong><button class="remove-btn" data-index="${idx}">Sil</button></div>`;
+    });
+    payBtn.style.display = 'block';
+  }
+  cartCount.textContent = cart.length;
+  totalEl.textContent = 'Toplam: ' + total + ' AZN';
+
+  document.querySelectorAll('.cart-item .remove-btn').forEach(btn => {
+    btn.onclick = (e) => {
+      const i = Number(e.target.dataset.index);
+      cart.splice(i, 1);
+      renderCart();
+    };
+  });
+}
+
+// Ödəniş düyməsi kart panelini açsın
+payBtn.onclick = () => {
+  document.getElementById('cardpay-panel').classList.add('open');
+};
+
+// FAVORİ logic
+const favBtn = document.getElementById('openFav');
+const favPanel = document.getElementById('fav-panel');
+const favItems = document.getElementById('fav-items');
+const favCountEl = document.getElementById('favCount');
+
+document.getElementById('closeFav').onclick = () => favPanel.classList.remove('open');
+favBtn.onclick = () => favPanel.classList.toggle('open');
+
+function renderFav(){
+  favItems.innerHTML = '';
+  if(fav.length === 0){
+    favItems.innerHTML = '<div class="empty-note">Heç bir favorit yoxdur</div>';
+  } else {
+    fav.forEach((it, idx) => {
+      favItems.innerHTML += `<div class="fav-item"><span>${it.name}</span><strong>${it.price} AZN</strong><button class="remove-btn" data-index="${idx}">Sil</button></div>`;
+    });
+  }
+  favCountEl.textContent = fav.length;
+  document.querySelectorAll('#fav-items .remove-btn').forEach(btn => {
+    btn.onclick = (e) => {
+      const i = Number(e.target.dataset.index);
+      const removed = fav.splice(i,1)[0];
+      renderFav();
+      document.querySelectorAll('.card').forEach(card => {
+        if(card.querySelector('.product-name').textContent === removed.name){
+          const h = card.querySelector('.heart');
+          if(h) h.classList.add('off');
+        }
+      });
+    };
+  });
+}
+
+// Search
+document.getElementById('search').addEventListener('input', () => {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c => {
+    const name = c.querySelector('.product-name').textContent.toLowerCase();
+    c.style.display = name.includes(q) ? 'flex' : 'none';
+  });
+});
+
+// Card pay open/close + input formatting
+const openCardPay = document.getElementById('openCardPay');
+const cardPanel = document.getElementById('cardpay-panel');
+document.getElementById('closeCardPay').onclick = () => cardPanel.classList.remove('open');
+openCardPay.onclick = () => cardPanel.classList.add('open');
+
+document.getElementById('cardInput').addEventListener('input', function(){
+  let v = this.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();
+  this.value = v;
+});
+
+document.getElementById('addCardBtn').onclick = () => {
+  if(document.getElementById('cardInput').value.replace(/\s/g,'').length < 16){
+    alert('Kart nömrəsi tam daxil edilməyib!');
+  } else {
+    alert('Kart əlavə edildi!');
+    cardPanel.classList.remove('open');
+  }
+};
+
+// WhatsApp behavior (uses the number +994502506953)
+const whatsappBtn = document.getElementById('whatsapp-btn');
+const whatsappText = document.getElementById('whatsapp-text');
+function updateWhatsAppMsg(lang){
+  let msg = '';
+  if(lang === 'tr') msg = 'Salam Nasa Telecom, Reklam və Şikayətlərinizlə bağlı müraciət etmək istəyirəm.';
+  if(lang === 'en') msg = 'Hello Nasa Telecom, I want to contact regarding Ads and Complaints.';
+  if(lang === 'ru') msg = 'Привет Nasa Telecom, Я хочу обратиться по поводу рекламы и жалоб.';
+  // set href
+  whatsappBtn.href = 'https://wa.me/994502506953?text=' + encodeURIComponent(msg);
+  whatsappText.textContent = whatsappText.dataset[lang];
+}
+updateWhatsAppMsg(currentLang);
+
+// Language buttons (basic)
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.onclick = () => {
+    const lang = btn.dataset.lang;
+    currentLang = lang;
+    renderPhones(lang);
+
+    // update top-level buttons text while preserving counts
+    const cartText = (lang==='tr' ? 'Səbət' : lang==='en' ? 'Cart' : 'Корзина');
+    const favText  = (lang==='tr' ? 'Favori' : lang==='en' ? 'Favorites' : 'Избранное');
+    document.getElementById('openCart').innerHTML = cartText + ' <span id="cartCount">'+cart.length+'</span>';
+    document.getElementById('openFav').innerHTML = favText + ' <span id="favCount">'+fav.length+'</span>';
+    document.getElementById('search').placeholder = (lang==='tr' ? 'Model axtar...' : lang==='en' ? 'Search model...' : 'Поиск модели...');
+    updateWhatsAppMsg(lang);
+  };
+});
+</script>
+</body>
+</html>

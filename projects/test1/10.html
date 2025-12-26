@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Rent A Car</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f3f3f3;}
+header { background:#222; color:#fff; display:flex; justify-content:space-between; align-items:center; padding:20px 40px;}
+header .title { font-size:26px; font-weight:bold;}
+header select { margin-left:10px; padding:5px;}
+.filters { background:#fff; padding:20px 40px; display:flex; flex-wrap:wrap; gap:10px;}
+.filters select, .filters input { padding:6px 10px; border-radius:4px; border:1px solid #ccc;}
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; padding:20px 40px;}
+.car-box { background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.1); display:block; }
+.car-box img { width:100%; height:140px; object-fit:cover; cursor:pointer;}
+.car-info { padding:10px;}
+.car-info h3 { margin:0; font-size:18px;}
+.car-info p { margin:4px 0; font-size:14px;}
+.price-box { margin-top:5px; padding:5px; background:#ffcc00; font-weight:bold; text-align:center; cursor:pointer; border-radius:4px;}
+.extra-info { font-size:12px; padding:5px; color:#555; }
+.modal { display:none; position:fixed; z-index:1000; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7);}
+.modal-content { background:#fff; margin:50px auto; padding:20px; width:90%; max-width:500px; position:relative; border-radius:8px;}
+.close { position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer;}
+.prev, .next { cursor:pointer; position:absolute; top:50%; font-size:24px; padding:8px; color:#333; transform:translateY(-50%);}
+.prev { left:10px;} .next { right:10px;}
+#addCarForm { background:#fff; padding:20px 40px; margin:20px; border-radius:8px; display:flex; flex-wrap:wrap; gap:8px;}
+#addCarForm input, #addCarForm button { padding:6px 10px; border-radius:4px; border:1px solid #ccc;}
+#addCarForm button { background:#ffcc00; font-weight:bold; border:none; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="title" id="siteTitle">Kasıbın dostu Rent A Car</div>
+    <div>
+        📞 +99450 123 45 67
+        <select id="langSelect">
+            <option value="az">AZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+        </select>
+    </div>
+</header>
+
+<div class="filters">
+    <select id="filterBrand"><option value="">Bütün Markalar</option></select>
+    <input type="text" id="filterModel" placeholder="Modelə görə axtar">
+    <input type="number" id="filterPrice" placeholder="Maksimum Aylıq">
+    <select id="filterColor"><option value="">Bütün Rənglər</option></select>
+    <select id="sortCars">
+        <option value="">Sıralama</option>
+        <option value="price-asc">Qiymət: ucuzdan bahaya</option>
+        <option value="price-desc">Qiymət: bahadan ucuza</option>
+        <option value="year-desc">İl: ən yenidən köhnəyə</option>
+        <option value="year-asc">İl: ən köhnədən yeniyə</option>
+    </select>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<form id="addCarForm">
+    <input type="text" id="newBrand" placeholder="Brand">
+    <input type="text" id="newModel" placeholder="Model">
+    <input type="number" id="newPrice" placeholder="Aylıq">
+    <input type="number" id="newDaily" placeholder="Günlük">
+    <input type="number" id="newYear" placeholder="İl">
+    <input type="text" id="newColor" placeholder="Rəng">
+    <input type="text" id="newEngine" placeholder="Mühərrik">
+    <input type="text" id="newFuel" placeholder="Yanacaq">
+    <input type="text" id="newImg" placeholder="Şəkil URL-lər (vergül ilə ayrılmış)">
+    <button type="button" id="addCarBtn">Əlavə et</button>
+</form>
+
+<div id="carModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <span class="prev">&#10094;</span>
+        <span class="next">&#10095;</span>
+        <img id="modalImg" src="" style="width:100%;border-radius:8px;">
+        <h3 id="modalTitle"></h3>
+        <p><b id="modalModelLabel">Model:</b> <span id="modalModel"></span></p>
+        <p><b id="modalYearLabel">İl:</b> <span id="modalYear"></span></p>
+        <p><b id="modalEngineLabel">Mühərrik:</b> <span id="modalEngine"></span></p>
+        <p><b id="modalColorLabel">Rəng:</b> <span id="modalColor"></span></p>
+    </div>
+</div>
+
+<script>
+// --- Dil mətni ---
+const langData = {
+    az: {siteTitle:"Kasıbın dostu Rent A Car", filterBrand:"Bütün Markalar", filterModel:"Modelə görə axtar",
+        filterPrice:"Maksimum Aylıq", filterColor:"Bütün Rənglər", sort:"Sıralama", addCarBtn:"Əlavə et",
+        modalModel:"Model:", modalYear:"İl:", modalEngine:"Mühərrik:", modalColor:"Rəng:", daily:"Günlük", monthly:"Aylıq"},
+    en: {siteTitle:"Poor Man's Friend Rent A Car", filterBrand:"All Brands", filterModel:"Search by Model",
+        filterPrice:"Max Monthly", filterColor:"All Colors", sort:"Sort", addCarBtn:"Add Car",
+        modalModel:"Model:", modalYear:"Year:", modalEngine:"Engine:", modalColor:"Color:", daily:"Daily", monthly:"Monthly"},
+    ru: {siteTitle:"Дружок бедняка Rent A Car", filterBrand:"Все марки", filterModel:"Поиск по модели",
+        filterPrice:"Макс в месяц", filterColor:"Все цвета", sort:"Сортировка", addCarBtn:"Добавить авто",
+        modalModel:"Модель:", modalYear:"Год:", modalEngine:"Двигатель:", modalColor:"Цвет:", daily:"В день", monthly:"В месяц"}
+};
+
+// --- Hazır avtomobillər (img massiv kimi) ---
+let cars = [
+    {brand:"Nissan", model:"Tiida", price:500, daily:25, year:2018, color:"Ağ", engine:"1.6L", fuel:"Benzin", img:["1.jpg","1-2.jpg","1-3.jpg"]},
+    {brand:"Opel", model:"Vectra", price:250, daily:15, year:2017, color:"Göy", engine:"1.8L", fuel:"Benzin", img:["2.jpg","2-2.jpg"]},
+    {brand:"Toyota", model:"Prius", price:400, daily:25, year:2019, color:"Yaş", engine:"1.8L Hybrid", fuel:"Hybrid", img:["3.jpg","3-2.jpg"]},
+    {brand:"Lada", model:"2107", price:300, daily:20, year:2011, color:"Qara", engine:"1.5L", fuel:"Benzin", img:["4.jpg","4-2.jpg"]},
+    {brand:"Hundai", model:"Elantra", price:600, daily:30, year:2020, color:"Ağ", engine:"2.0L", fuel:"Benzin", img:["5.jpg"]},
+    {brand:"Kia", model:"Optima", price:700, daily:35, year:2021, color:"Qara", engine:"2.4L", fuel:"Benzin", img:["6.jpg","6-2.jpg"]}
+];
+for(let i=0;i<14;i++){ cars.push({}); }
+
+const gallery = document.getElementById("gallery");
+const langSelect = document.getElementById("langSelect");
+const filterBrand = document.getElementById("filterBrand");
+const filterColor = document.getElementById("filterColor");
+const filterModel = document.getElementById("filterModel");
+const filterPrice = document.getElementById("filterPrice");
+const sortSelect = document.getElementById("sortCars");
+
+let currentIndex = 0;
+let currentImgIndex = 0;
+const modal = document.getElementById("carModal");
+const modalImg = document.getElementById("modalImg");
+const modalTitle = document.getElementById("modalTitle");
+const modalModel = document.getElementById("modalModel");
+const modalYear = document.getElementById("modalYear");
+const modalEngine = document.getElementById("modalEngine");
+const modalColor = document.getElementById("modalColor");
+const closeBtn = document.querySelector(".close");
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+
+function renderGallery(){
+    gallery.innerHTML = "";
+    cars.forEach((car,index)=>{
+        const box = document.createElement("div"); box.className="car-box";
+        if(car.brand){
+            box.dataset.brand = car.brand;
+            box.dataset.model = car.model;
+            box.dataset.price = car.price;
+            box.dataset.color = car.color;
+            box.dataset.year = car.year;
+            box.dataset.engine = car.engine;
+            box.dataset.fuel = car.fuel;
+            box.innerHTML=`
+            <img src="${car.img[0]}" alt="${car.brand}" class="car-img">
+            <div class="car-info">
+                <h3>${car.brand}</h3>
+                <p><b>${langData[langSelect.value].monthly}:</b> ${car.price}AZN</p>
+                <p><b>${langData[langSelect.value].daily}:</b> ${car.daily}AZN</p>
+                <div class="price-box">Ətraflı</div>
+            </div>
+            <div class="extra-info">
+                <p>Engine: ${car.engine} | Fuel: ${car.fuel} | Year: ${car.year} | Color: ${car.color}</p>
+            </div>`;
+        }
+        gallery.appendChild(box);
+        if(car.brand){
+            box.querySelector(".car-img").addEventListener("click",()=>openModal(index));
+            box.querySelector(".price-box").addEventListener("click",()=>openModal(index));
+        }
+    });
+    populateFilters();
+}
+
+function populateFilters(){
+    let brands = new Set(), colors = new Set();
+    cars.forEach(c=>{ if(c.brand) brands.add(c.brand); if(c.color) colors.add(c.color); });
+    filterBrand.innerHTML=`<option value="">${langData[langSelect.value].filterBrand}</option>`;
+    brands.forEach(b=>filterBrand.innerHTML+=`<option value="${b}">${b}</option>`);
+    filterColor.innerHTML=`<option value="">${langData[langSelect.value].filterColor}</option>`;
+    colors.forEach(c=>filterColor.innerHTML+=`<option value="${c}">${c}</option>`);
+}
+
+function openModal(index){
+    currentIndex = index;
+    currentImgIndex = 0;
+    showModalImage();
+    modal.style.display="block";
+}
+
+function showModalImage(){
+    const car = cars[currentIndex];
+    modalImg.src = car.img[currentImgIndex];
+    modalTitle.textContent = car.brand;
+    modalModel.textContent = car.model;
+    modalYear.textContent = car.year;
+    modalEngine.textContent = car.engine;
+    modalColor.textContent = car.color;
+}
+
+closeBtn.onclick = ()=> modal.style.display="none";
+window.onclick = e=>{if(e.target==modal) modal.style.display="none";}
+prevBtn.onclick = ()=>{
+    const car = cars[currentIndex];
+    currentImgIndex = (currentImgIndex-1+car.img.length)%car.img.length;
+    showModalImage();
+}
+nextBtn.onclick = ()=>{
+    const car = cars[currentIndex];
+    currentImgIndex = (currentImgIndex+1)%car.img.length;
+    showModalImage();
+}
+
+// --- Filter funksiyası ---
+function applyFilters(){
+    const b = filterBrand.value;
+    const m = filterModel.value.toLowerCase();
+    const p = parseFloat(filterPrice.value);
+    const c = filterColor.value;
+    const boxes = document.querySelectorAll(".car-box");
+    boxes.forEach(box=>{
+        let show=true;
+        if(box.dataset.brand && b && box.dataset.brand!==b) show=false;
+        if(box.dataset.model && m && !box.dataset.model.toLowerCase().includes(m)) show=false;
+        if(box.dataset.price && !isNaN(p) && box.dataset.price>p) show=false;
+        if(box.dataset.color && c && box.dataset.color!==c) show=false;
+        box.style.display = show ? "block" : "none";
+    });
+}
+filterBrand.addEventListener("change",applyFilters);
+filterModel.addEventListener("input",applyFilters);
+filterPrice.addEventListener("input",applyFilters);
+filterColor.addEventListener("change",applyFilters);
+
+// --- Sort funksiyası ---
+sortSelect.addEventListener("change",()=>{
+    let boxes = Array.from(document.querySelectorAll(".car-box"));
+    let val = sortSelect.value;
+    if(val==="price-asc") boxes.sort((a,b)=>a.dataset.price-b.dataset.price);
+    if(val==="price-desc") boxes.sort((a,b)=>b.dataset.price-a.dataset.price);
+    if(val==="year-asc") boxes.sort((a,b)=>a.dataset.year-b.dataset.year);
+    if(val==="year-desc") boxes.sort((a,b)=>b.dataset.year-a.dataset.year);
+    boxes.forEach(b=>gallery.appendChild(b));
+});
+
+// --- Dil dəyişmə ---
+langSelect.addEventListener("change",()=>{
+    const lang = langSelect.value;
+    document.getElementById("siteTitle").textContent = langData[lang].siteTitle;
+    document.getElementById("filterModel").placeholder = langData[lang].filterModel;
+    document.getElementById("filterPrice").placeholder = langData[lang].filterPrice;
+    document.getElementById("sortCars").options[0].text = langData[lang].sort;
+    document.getElementById("addCarBtn").textContent = langData[lang].addCarBtn;
+    document.getElementById("modalModelLabel").textContent = langData[lang].modalModel;
+    document.getElementById("modalYearLabel").textContent = langData[lang].modalYear;
+    document.getElementById("modalEngineLabel").textContent = langData[lang].modalEngine;
+    document.getElementById("modalColorLabel").textContent = langData[lang].modalColor;
+    renderGallery();
+});
+
+// --- Yeni avtomobil əlavə ---
+document.getElementById("addCarBtn").addEventListener("click",()=>{
+    const emptyIndex = cars.findIndex(c=>!c.brand);
+    if(emptyIndex==-1){ alert("Artıq boş yer yoxdur!"); return; }
+    let imgs = document.getElementById("newImg").value.split(",").map(i=>i.trim()).filter(i=>i);
+    if(imgs.length===0) imgs=["placeholder.jpg"];
+    cars[emptyIndex] = {
+        brand: document.getElementById("newBrand").value,
+        model: document.getElementById("newModel").value,
+        price: document.getElementById("newPrice").value,
+        daily: document.getElementById("newDaily").value,
+        year: document.getElementById("newYear").value,
+        color: document.getElementById("newColor").value,
+        engine: document.getElementById("newEngine").value,
+        fuel: document.getElementById("newFuel").value,
+        img: imgs
+    };
+    renderGallery();
+});
+
+// --- Başlanğıc ---
+renderGallery();
+</script>
+</body>
+</html>

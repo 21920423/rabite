@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Satranç Oyunu - Zor Bot</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{width:100vw;height:100vh;overflow:hidden;background:#1e1e2f;display:flex;justify-content:center;align-items:center;}
+#container{display:flex;gap:20px;}
+#board{
+  width:480px;
+  height:480px;
+  display:grid;
+  grid-template-columns:repeat(8,60px);
+  grid-template-rows:repeat(8,60px);
+  border:6px solid #f5c542;
+}
+.cell{width:60px;height:60px;display:flex;justify-content:center;align-items:center;}
+.dark{background:#b58863;} .light{background:#f0d9b5;}
+.piece{width:80%;height:80%;cursor:pointer;transition:.2s;display:flex;justify-content:center;align-items:center;font-weight:bold;font-size:32px;}
+.selected{outline:4px solid yellow;box-shadow:0 0 15px yellow;}
+#side{width:260px;display:flex;flex-direction:column;gap:10px;}
+button{padding:12px;background:#f5c542;border:none;cursor:pointer;font-size:16px;border-radius:6px;transition:.2s;}
+button:hover{background:#ffd966;transform:scale(1.05);}
+input{padding:8px;border-radius:4px;border:none;}
+</style>
+</head>
+<body>
+<div id="container">
+<div id="board"></div>
+<div id="side">
+  <button onclick="startSingle()">🤖 Botla Oyna</button>
+  <button onclick="createRoom()">🏠 Host</button>
+  <input id="roomInput" placeholder="Oda Kodu">
+  <button onclick="joinRoom()">🔗 Join</button>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set, update, onValue } 
+from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+/* ===== FIREBASE ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCbV4f-sa9UMx6aitp7KfPjGXO8WmasFmU",
+  authDomain: "dama-a60e0.firebaseapp.com",
+  databaseURL: "https://dama-a60e0-default-rtdb.firebaseio.com",
+  projectId: "dama-a60e0"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* ===== OYUN ===== */
+const boardDiv = document.getElementById("board");
+let board=[], selected=null, turn='w';
+let mode="single", roomId="", playerColor='w';
+
+/* SATRANÇ TAŞLARI UNICODE */
+const pieces = {
+  wK:'♔', wQ:'♕', wR:'♖', wB:'♗', wN:'♘', wP:'♙',
+  bK:'♚', bQ:'♛', bR:'♜', bB:'♝', bN:'♞', bP:'♟'
+};
+
+/* TAŞ DEĞERLERİ BOT İÇİN */
+const pieceValue = {'K':1000,'Q':9,'R':5,'B':3,'N':3,'P':1};
+
+/* ===== BAŞLANGIÇ TAHTASI ===== */
+const initBoard=()=>{
+  board=[
+    ['bR','bN','bB','bQ','bK','bB','bN','bR'],
+    ['bP','bP','bP','bP','bP','bP','bP','bP'],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['wP','wP','wP','wP','wP','wP','wP','wP'],
+    ['wR','wN','wB','wQ','wK','wB','wN','wR'],
+  ];
+  turn='w';
+  draw();
+}
+
+/* ===== ÇİZİM ===== */
+const draw=()=>{
+  boardDiv.innerHTML='';
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+    const cell = document.createElement("div");
+    cell.className = 'cell '+((x+y)%2?'dark':'light');
+    cell.onclick = ()=> cellClick(x,y);
+    if(board[y][x]){
+      const p = document.createElement("div");
+      p.className='piece';
+      p.innerText=pieces[board[y][x]];
+      if(selected && selected.x==x && selected.y==y) p.classList.add('selected');
+      cell.appendChild(p);
+    }
+    boardDiv.appendChild(cell);
+  }
+}
+
+/* ===== LEGAL HAMLELER (BASİT) ===== */
+function getLegalMoves(x,y){
+  const piece = board[y][x];
+  if(!piece) return [];
+  const moves=[];
+  const dir = piece[0]=='w'? -1:1;
+  switch(piece[1]){
+    case 'P': 
+      if(board[y+dir]?.[x]=='') moves.push([x,y+dir]);
+      if((y==6 && dir==-1 || y==1 && dir==1) && board[y+2*dir]?.[x]=='') moves.push([x,y+2*dir]);
+      if(board[y+dir]?.[x-1]?.[0] && board[y+dir][x-1][0]!=piece[0]) moves.push([x-1,y+dir]);
+      if(board[y+dir]?.[x+1]?.[0] && board[y+dir][x+1][0]!=piece[0]) moves.push([x+1,y+dir]);
+      break;
+    case 'N':
+      [[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]].forEach(([dx,dy])=>{
+        let nx=x+dx, ny=y+dy;
+        if(board[ny]?.[nx]==undefined) return;
+        if(board[ny][nx]=='' || board[ny][nx][0]!=piece[0]) moves.push([nx,ny]);
+      });
+      break;
+    case 'R': [[1,0],[0,1],[-1,0],[0,-1]].forEach(([dx,dy])=>{
+      for(let i=1;i<8;i++){
+        let nx=x+dx*i, ny=y+dy*i;
+        if(board[ny]?.[nx]==undefined) break;
+        if(board[ny][nx]==''){moves.push([nx,ny]);} 
+        else {if(board[ny][nx][0]!=piece[0]) moves.push([nx,ny]); break;}
+      }
+    }); break;
+    case 'B': [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dx,dy])=>{
+      for(let i=1;i<8;i++){
+        let nx=x+dx*i, ny=y+dy*i;
+        if(board[ny]?.[nx]==undefined) break;
+        if(board[ny][nx]==''){moves.push([nx,ny]);} 
+        else {if(board[ny][nx][0]!=piece[0]) moves.push([nx,ny]); break;}
+      }
+    }); break;
+    case 'Q': [[1,0],[0,1],[-1,0],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dx,dy])=>{
+      for(let i=1;i<8;i++){
+        let nx=x+dx*i, ny=y+dy*i;
+        if(board[ny]?.[nx]==undefined) break;
+        if(board[ny][nx]==''){moves.push([nx,ny]);} 
+        else {if(board[ny][nx][0]!=piece[0]) moves.push([nx,ny]); break;}
+      }
+    }); break;
+    case 'K': [[1,0],[0,1],[-1,0],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dx,dy])=>{
+      let nx=x+dx, ny=y+dy;
+      if(board[ny]?.[nx]==undefined) return;
+      if(board[ny][nx]=='' || board[ny][nx][0]!=piece[0]) moves.push([nx,ny]);
+    }); break;
+  }
+  return moves;
+}
+
+/* ===== HAMLE ===== */
+const cellClick = (x, y) => {
+  const piece = board[y][x];
+
+  // Seçim yaparken sadece kendi taşını seçebilirsin
+  if(piece && piece[0] != playerColor && (!selected || turn != playerColor)) return;
+
+  if(selected && selected.x == x && selected.y == y) {
+    selected = null;
+    draw();
+    return;
+  }
+
+  // Sadece kendi sırasındaki taşını seçebilirsin
+  if(piece && piece[0] == turn && piece[0] == playerColor) {
+    selected = { x, y };
+    draw();
+    return;
+  }
+
+  if(selected){
+    const legal = getLegalMoves(selected.x, selected.y);
+    if(legal.some(m => m[0] == x && m[1] == y)){
+      // Sadece kendi sırasındayken hamle yapılabilir
+      if(mode == "multi" && turn != playerColor) return;
+
+      // Hamleyi uygula (rakip taşını yeme dahil)
+      board[y][x] = board[selected.y][selected.x];
+      board[selected.y][selected.x] = '';
+      selected = null;
+      turn = turn == 'w' ? 'b' : 'w';
+      draw();
+      sync();
+      checkGameOver();
+
+      if(mode == "single" && turn == 'b') setTimeout(botMove, 400);
+    }
+  }
+}
+
+/* ===== OYUN BİTİŞ KONTROLÜ ===== */
+function checkGameOver(){
+  let wKing=false, bKing=false;
+  for(let row of board){
+    for(let cell of row){
+      if(cell=='wK') wKing=true;
+      if(cell=='bK') bKing=true;
+    }
+  }
+
+  if(!wKing){
+    if(playerColor=='w'){
+      alert("Siyah kazandı! Oyunu kaybettiniz.");
+    } else {
+      alert("Siyah şahını yediniz! Oyunu kazandınız!");
+    }
+    initBoard();
+  }
+
+  if(!bKing){
+    if(playerColor=='b'){
+      alert("Beyaz kazandı! Oyunu kaybettiniz.");
+    } else {
+      alert("Beyaz şahını yediniz! Oyunu kazandınız!");
+    }
+    initBoard();
+  }
+}
+
+/* ===== BOT ===== */
+const botMove=()=>{
+  const moves = [];
+  const captureMoves = [];
+  for(let y=0;y<8;y++){
+    for(let x=0;x<8;x++){
+      if(board[y][x] && board[y][x][0]=='b'){
+        getLegalMoves(x,y).forEach(([nx,ny])=>{
+          const move = {from:[x,y],to:[nx,ny]};
+          moves.push(move);
+          if(board[ny][nx]!='') captureMoves.push({...move,value: pieceValue[board[ny][nx][1]]});
+        });
+      }
+    }
+  }
+  let choice;
+  if(captureMoves.length>0){
+    captureMoves.sort((a,b)=>b.value-a.value);
+    choice = captureMoves[0];
+  } else if(moves.length>0){
+    choice = moves[Math.floor(Math.random()*moves.length)];
+  } else return;
+
+  const [fx,fy] = choice.from;
+  const [tx,ty] = choice.to;
+  board[ty][tx] = board[fy][fx];
+  board[fy][fx] = '';
+  turn='w';
+  draw();
+  checkGameOver();
+}
+
+/* ===== SINGLEPLAYER ===== */
+window.startSingle=()=>{
+  mode="single";
+  playerColor='w';
+  initBoard();
+}
+
+/* ===== MULTIPLAYER ===== */
+window.createRoom=()=>{
+  mode="multi";
+  roomId=Math.random().toString(36).substring(2,7); 
+  playerColor='w';
+  initBoard();
+  set(ref(db,"chess/"+roomId),{board,turn});
+  listenRoom(); 
+  alert("Oda: "+roomId);
+}
+
+window.joinRoom=()=>{
+  mode="multi";
+  roomId=document.getElementById("roomInput").value; 
+  playerColor='b';
+  listenRoom();
+}
+
+/* ===== LISTEN ===== */
+const listenRoom=()=>{
+  onValue(ref(db,"chess/"+roomId),s=>{
+    const d=s.val(); 
+    if(!d) return;
+    board=d.board; 
+    turn=d.turn; 
+    draw();
+    checkGameOver(); // Multiplayer şah kontrolü
+  });
+}
+
+/* ===== SYNC ===== */
+const sync=()=>{
+  if(mode=="multi") update(ref(db,"chess/"+roomId),{board,turn});
+}
+
+startSingle();
+</script>
+</body>
+</html>

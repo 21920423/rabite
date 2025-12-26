@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bədii Kitablar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .book-image {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .book-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .book-info {
+            padding: 20px;
+        }
+        
+        .book-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .book-author {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .book-preview {
+            font-size: 0.9em;
+            color: #888;
+            line-height: 1.6;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: #000;
+        }
+        
+        .modal-title {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .modal-author {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .modal-description {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .modal-details {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .modal-details p {
+            margin: 10px 0;
+            font-size: 1em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Bədii Kitablar Kitabxanası</h1>
+            <p>Ən məşhur Azərbaycan və dünya ədəbiyyatı əsərləri</p>
+        </header>
+        
+        <div class="books-grid">
+            
+            <div class="book-card" onclick="showModal(0)">
+                <div class="book-image">
+                    <img src="koroglu.jpg" alt="Koroğlu">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Koroğlu</div>
+                    <div class="book-author">Xalq dastanı</div>
+                    <div class="book-preview">Azərbaycan xalqının ən böyük dastan əsərlərindən biri...</div>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="showModal(1)">
+                <div class="book-image">
+                    <img src="alivenino.jpg" alt="Ali və Nino">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Ali və Nino</div>
+                    <div class="book-author">Qurban Səid</div>
+                    <div class="book-preview">Şərq və Qərb mədəniyyətlərinin kəsişməsində baş verən eşq hekayəsi...</div>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="showModal(2)">
+                <div class="book-image">
+                    <img src="arsinmalalan.jpg" alt="Arşın Mal Alan">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Arşın Mal Alan</div>
+                    <div class="book-author">Üzeyir Hacıbəyov</div>
+                    <div class="book-preview">Azərbaycan musiqili komediyasının parlaq nümunəsi...</div>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="showModal(3)">
+                <div class="book-image">
+                    <img src="dedeqorqud.jpg" alt="Kitabi-Dədə Qorqud">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Kitabi-Dədə Qorqud</div>
+                    <div class="book-author">Xalq dastanı</div>
+                    <div class="book-preview">Oğuz türklərinin qəhrəmanlıq və igidlik dastanı...</div>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="showModal(4)">
+                <div class="book-image">
+                    <img src="leylimecnun.jpg" alt="Leyli və Məcnun">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Leyli və Məcnun</div>
+                    <div class="book-author">Məhəmməd Füzuli</div>
+                    <div class="book-preview">Şərq ədəbiyyatının ən məşhur eşq dastanlarından biri...</div>
+                </div>
+            </div>
+
+            <div class="book-card" onclick="showModal(5)">
+                <div class="book-image">
+                    <img src="oluler.jpg" alt="Ölülər">
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Ölülər</div>
+                    <div class="book-author">Cəlil Məmmədquluzadə</div>
+                    <div class="book-preview">Azərbaycan satirasının ən güclü əsərlərindən biri...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL -->
+    <div id="modal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-author" id="modalAuthor"></p>
+            <div class="modal-description" id="modalDescription"></div>
+            <div class="modal-details" id="modalDetails"></div>
+        </div>
+    </div>
+    
+    <script>
+        const books = [
+            {
+                title: "Koroğlu",
+                author: "Xalq dastanı",
+                description: "Koroğlu Azərbaycan xalqının ən böyük dastan əsərlərindən biridir...",
+                details: "Janr: Xalq dastanı<br>Dil: Azərbaycan dili<br>Əsas mövzu: Ədalət və azadlıq mübarizəsi"
+            },
+            {
+                title: "Ali və Nino",
+                author: "Qurban Səid",
+                description: "Bu roman XX əsrin əvvəllərində Bakıda yaşayan müsəlman oğlan Ali və gürcü qızı Ninonun məhəbbət hekayəsini anladır...",
+                details: "İlk nəşr: 1937<br>Janr: Eşq romanı<br>Dil: Alman dili"
+            },
+            {
+                title: "Arşın Mal Alan",
+                author: "Üzeyir Hacıbəyov",
+                description: "Arşın Mal Alan musiqili komediyanın klassik əsəridir...",
+                details: "İlk tamaşa: 1913<br>Janr: Musiqili komediya<br>Mövzu: Azadlıq, sevgi"
+            },
+            {
+                title: "Kitabi-Dədə Qorqud",
+                author: "Xalq dastanı",
+                description: "Kitabi-Dədə Qorqud oğuz türklərinin həyatını və qəhrəmanlıq tarixinə həsr olunmuş dastanlardır...",
+                details: "Dövr: VIII-IX əsrlər<br>Janr: Epik dastan<br>Boy sayı: 12"
+            },
+            {
+                title: "Leyli və Məcnun",
+                author: "Məhəmməd Füzuli",
+                description: "Füzulinin ən məşhur eşq əsərlərindən biri...",
+                details: "Janr: Dastan<br>Dil: Azərbaycan türkcəsi<br>Yazılma tarixi: XVI əsr"
+            },
+            {
+                title: "Ölülər",
+                author: "Cəlil Məmmədquluzadə",
+                description: "Ölülər Azərbaycan satirasının zirvə nümunəsidir...",
+                details: "İlk nəşr: 1909<br>Janr: Satira<br>Mövzu: Cəhalətə tənqid"
+            }
+        ];
+        
+        function showModal(index) {
+            const book = books[index];
+            document.getElementById('modalTitle').textContent = book.title;
+            document.getElementById('modalAuthor').textContent = book.author;
+            document.getElementById('modalDescription').textContent = book.description;
+            document.getElementById('modalDetails').innerHTML = book.details;
+            document.getElementById('modal').style.display = 'block';
+        }
+        
+        function closeModal(event) {
+            if (!event || event.target.id === 'modal' || event.target.className === 'close-btn') {
+                document.getElementById('modal').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
